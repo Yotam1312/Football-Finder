@@ -117,15 +117,17 @@ Plans:
 ### Phase 27: Stadium Guide Hub Redesign
 **Goal**: The Stadium Guide hub (`/stadiums`) has a refreshed visual identity — a branded header, stadium cards showing team crests and capacity, and a Featured Stadiums section at the top
 **Depends on**: Phase 24
-**Requirements**: STAD-HUB-01, STAD-HUB-02, STAD-HUB-03
+**Requirements**: STAD-HUB-01, STAD-HUB-02, STAD-HUB-03, STAD-HUB-04
 **Success Criteria** (what must be TRUE):
   1. The `/stadiums` hub page has a branded green header consistent with the site's visual identity
   2. Each stadium card shows the team crest, stadium name, city, and capacity (capacity is hidden gracefully when null)
   3. A "Featured Stadiums" section appears at the top of the hub, showcasing the most iconic or largest stadiums before the full directory
+  4. Prisma migration has run; the Stadium model has a nullable `capacity` field and `GET /api/stadiums`, `/api/stadiums/search` and `/api/stadiums/:id` return it
 **Plans**: TBD
 
 Plans:
-- [ ] 27-01: Frontend — hub branded header, updated stadium cards (crest + capacity), Featured Stadiums section
+- [ ] 27-01: DB — add `capacity Int?` to Stadium model; run Prisma migration; return `capacity` from stadium endpoints; add to frontend types; seed capacity values (user-managed, like coordinates)
+- [ ] 27-02: Frontend — hub branded header, updated stadium cards (crest + capacity), Featured Stadiums section
 
 ### Phase 28: FanBase Team Page Redesign
 **Goal**: The FanBase team page has a redesigned header, horizontal filter pills for post types, category-specific empty states with contextual CTAs, and co-exists with the existing Getting There tab
@@ -153,8 +155,8 @@ Plans:
 | 9–13. OAuth → Mobile Feel | v2.0 | 12/12 | Complete | 2026-03-24 |
 | 14–18. Admin Auth → Getting There FanBase | v2.1 | 7/7 | Complete | 2026-03-24 |
 | 19–23. Stadium Guide | v2.2 | 9/9 | Complete | 2026-03-27 |
-| 24. Code Cleanup & Tech Debt | 2/2 | Complete   | 2026-03-29 | - |
+| 24. Code Cleanup & Tech Debt | v2.3 | 2/2 | Complete | 2026-03-29 |
 | 25. Multi-Game Search | v2.3 | 0/3 | Not started | - |
 | 26. Stadium Detail Redesign | v2.3 | 0/4 | Not started | - |
-| 27. Stadium Guide Hub Redesign | v2.3 | 0/1 | Not started | - |
+| 27. Stadium Guide Hub Redesign | v2.3 | 0/2 | Not started | - |
 | 28. FanBase Team Page Redesign | v2.3 | 0/3 | Not started | - |

@@ -8,10 +8,10 @@ last_updated: "2026-03-29T08:37:26.000Z"
 last_activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
 progress:
   total_phases: 5
-  completed_phases: 0
-  total_plans: 2
+  completed_phases: 1
+  total_plans: 13
   completed_plans: 2
-  percent: 50
+  percent: 20
 ---
 
 # Project State
@@ -21,7 +21,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** A traveler or local types a city and date range and instantly sees every football match happening there — no Googling, no scattered sites.
-**Current focus:** v2.3 — Phase 24 ready to plan
+**Current focus:** v2.3 — Phase 25 (Multi-Game Search) ready to plan
 
 ## Current Position
 
@@ -30,7 +30,7 @@ Plan: 2 of 2 (Complete)
 Status: Phase 24 complete
 Last activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
 
-Progress: [█████░░░░░] 50%
+Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Progress: [█████░░░░░] 50%
 
 - Add transport data to stadium records (CSV/SQL) — user-managed after Phase 19 migration
 - Add lat/lng coordinates to stadium records — user-managed
+- Seed stadium `capacity` values after Phase 27 migration (STAD-HUB-04)
 - Seed `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON data per stadium after Phase 26 migration
 - Pre-flight for global league expansion (v3.0): upgrade API-Football plan, verify league IDs, MLS timezone table
 

@@ -33,6 +33,7 @@
 - [ ] **STAD-HUB-01**: Stadium Guide hub (`/stadiums`) has a refreshed visual layout with a branded header consistent with the site's green identity
 - [ ] **STAD-HUB-02**: Stadium cards show team crest, stadium name, city, and capacity (capacity hidden gracefully if null)
 - [ ] **STAD-HUB-03**: Hub page has a "Featured Stadiums" section at the top highlighting the most iconic/largest stadiums
+- [ ] **STAD-HUB-04**: Stadium model gains a nullable `capacity Int?` field; Prisma migration runs; stadium list/search/detail API responses and frontend types include `capacity` (prerequisite for STAD-HUB-02 and the "largest stadiums" ranking in STAD-HUB-03)
 
 ### Stadium Detail Page Redesign
 
@@ -111,6 +112,7 @@
 | STAD-HUB-01 | Phase 27 | Pending |
 | STAD-HUB-02 | Phase 27 | Pending |
 | STAD-HUB-03 | Phase 27 | Pending |
+| STAD-HUB-04 | Phase 27 | Pending |
 | FAN-01 | Phase 28 | Pending |
 | FAN-02 | Phase 28 | Pending |
 | FAN-03 | Phase 28 | Pending |
