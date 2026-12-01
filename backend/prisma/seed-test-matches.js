@@ -8,13 +8,25 @@
  * Run with:  node prisma/seed-test-matches.js
  * Remove with: node prisma/seed-test-matches.js --clean
  *
+ * Fixtures that already exist are skipped, so to refresh the dates run --clean first.
+ *
  * apiFootballId values start at 9_000_000 to avoid colliding with real data.
  */
 
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
-// Fake upcoming fixtures — all dates are in the future (relative to March 2026)
+// Returns an ISO date string N days from today at the given UTC time (e.g. '15:00').
+// Using relative dates means the fake fixtures are always in the future,
+// no matter when the script is run.
+function daysFromNow(days, time) {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + days);
+  const isoDay = date.toISOString().slice(0, 10); // 'YYYY-MM-DD'
+  return `${isoDay}T${time}:00Z`;
+}
+
+// Fake upcoming fixtures — dates are relative to today (see daysFromNow above)
 // Each entry maps to real DB IDs found in the database.
 //
 // Stadium IDs and their cities:
@@ -33,24 +45,24 @@ const prisma = new PrismaClient();
 
 const FAKE_FIXTURES = [
   // London matches
-  { apiId: 9_000_001, leagueId: 1, home: 7,  away: 20, stadiumId: 4,  date: '2026-03-22T15:00:00Z' }, // Arsenal vs Tottenham
-  { apiId: 9_000_002, leagueId: 1, home: 17, away: 14, stadiumId: 9,  date: '2026-03-22T17:30:00Z' }, // Chelsea vs Aston Villa
-  { apiId: 9_000_003, leagueId: 1, home: 13, away: 4,  stadiumId: 7,  date: '2026-03-29T15:00:00Z' }, // West Ham vs Liverpool
-  { apiId: 9_000_004, leagueId: 1, home: 7,  away: 17, stadiumId: 4,  date: '2026-04-05T14:00:00Z' }, // Arsenal vs Chelsea
-  { apiId: 9_000_005, leagueId: 1, home: 13, away: 1,  stadiumId: 7,  date: '2026-04-12T14:00:00Z' }, // West Ham vs Man Utd
+  { apiId: 9_000_001, leagueId: 1, home: 7,  away: 20, stadiumId: 4,  date: daysFromNow(3, '15:00') }, // Arsenal vs Tottenham
+  { apiId: 9_000_002, leagueId: 1, home: 17, away: 14, stadiumId: 9,  date: daysFromNow(3, '17:30') }, // Chelsea vs Aston Villa
+  { apiId: 9_000_003, leagueId: 1, home: 13, away: 4,  stadiumId: 7,  date: daysFromNow(10, '15:00') }, // West Ham vs Liverpool
+  { apiId: 9_000_004, leagueId: 1, home: 7,  away: 17, stadiumId: 4,  date: daysFromNow(17, '14:00') }, // Arsenal vs Chelsea
+  { apiId: 9_000_005, leagueId: 1, home: 13, away: 1,  stadiumId: 7,  date: daysFromNow(24, '14:00') }, // West Ham vs Man Utd
 
   // Manchester matches
-  { apiId: 9_000_006, leagueId: 1, home: 1,  away: 7,  stadiumId: 1,  date: '2026-03-21T15:00:00Z' }, // Man Utd vs Arsenal
-  { apiId: 9_000_007, leagueId: 1, home: 1,  away: 4,  stadiumId: 1,  date: '2026-04-18T14:00:00Z' }, // Man Utd vs Liverpool
-  { apiId: 9_000_008, leagueId: 1, home: 1,  away: 20, stadiumId: 1,  date: '2026-05-02T14:00:00Z' }, // Man Utd vs Tottenham
+  { apiId: 9_000_006, leagueId: 1, home: 1,  away: 7,  stadiumId: 1,  date: daysFromNow(2, '15:00') }, // Man Utd vs Arsenal
+  { apiId: 9_000_007, leagueId: 1, home: 1,  away: 4,  stadiumId: 1,  date: daysFromNow(30, '14:00') }, // Man Utd vs Liverpool
+  { apiId: 9_000_008, leagueId: 1, home: 1,  away: 20, stadiumId: 1,  date: daysFromNow(44, '14:00') }, // Man Utd vs Tottenham
 
   // Liverpool matches
-  { apiId: 9_000_009, leagueId: 1, home: 9,  away: 7,  stadiumId: 5,  date: '2026-03-28T15:00:00Z' }, // Everton vs Arsenal
-  { apiId: 9_000_010, leagueId: 1, home: 9,  away: 17, stadiumId: 5,  date: '2026-04-11T14:00:00Z' }, // Everton vs Chelsea
+  { apiId: 9_000_009, leagueId: 1, home: 9,  away: 7,  stadiumId: 5,  date: daysFromNow(9, '15:00') }, // Everton vs Arsenal
+  { apiId: 9_000_010, leagueId: 1, home: 9,  away: 17, stadiumId: 5,  date: daysFromNow(23, '14:00') }, // Everton vs Chelsea
 
   // Newcastle matches
-  { apiId: 9_000_011, leagueId: 1, home: 5,  away: 1,  stadiumId: 3,  date: '2026-03-20T20:00:00Z' }, // Newcastle vs Man Utd
-  { apiId: 9_000_012, leagueId: 1, home: 5,  away: 4,  stadiumId: 3,  date: '2026-04-04T14:00:00Z' }, // Newcastle vs Liverpool
+  { apiId: 9_000_011, leagueId: 1, home: 5,  away: 1,  stadiumId: 3,  date: daysFromNow(1, '20:00') }, // Newcastle vs Man Utd
+  { apiId: 9_000_012, leagueId: 1, home: 5,  away: 4,  stadiumId: 3,  date: daysFromNow(16, '14:00') }, // Newcastle vs Liverpool
 ];
 
 async function getOrCreateEtihadStadium() {
@@ -99,10 +111,10 @@ async function seed() {
 
   // Extra Man City and Liverpool home fixtures using the stadiums above
   const extraFixtures = [
-    { apiId: 9_000_013, leagueId: 1, home: 18, away: 7,  stadiumId: etihad.id, date: '2026-03-22T16:30:00Z' }, // Man City vs Arsenal
-    { apiId: 9_000_014, leagueId: 1, home: 18, away: 4,  stadiumId: etihad.id, date: '2026-04-19T14:00:00Z' }, // Man City vs Liverpool
-    { apiId: 9_000_015, leagueId: 1, home: 4,  away: 18, stadiumId: anfield.id, date: '2026-03-29T16:30:00Z' }, // Liverpool vs Man City
-    { apiId: 9_000_016, leagueId: 1, home: 4,  away: 7,  stadiumId: anfield.id, date: '2026-04-25T14:00:00Z' }, // Liverpool vs Arsenal
+    { apiId: 9_000_013, leagueId: 1, home: 18, away: 7,  stadiumId: etihad.id, date: daysFromNow(3, '16:30') }, // Man City vs Arsenal
+    { apiId: 9_000_014, leagueId: 1, home: 18, away: 4,  stadiumId: etihad.id, date: daysFromNow(31, '14:00') }, // Man City vs Liverpool
+    { apiId: 9_000_015, leagueId: 1, home: 4,  away: 18, stadiumId: anfield.id, date: daysFromNow(10, '16:30') }, // Liverpool vs Man City
+    { apiId: 9_000_016, leagueId: 1, home: 4,  away: 7,  stadiumId: anfield.id, date: daysFromNow(37, '14:00') }, // Liverpool vs Arsenal
   ];
 
   const allFixtures = [...FAKE_FIXTURES, ...extraFixtures];
@@ -135,7 +147,10 @@ async function seed() {
 
   console.log(`Done. Created: ${created}, Skipped (already existed): ${skipped}`);
   console.log('\nTest these cities:  london  manchester  liverpool  newcastle upon tyne');
-  console.log('Date range example: from=2026-03-01&to=2026-06-01\n');
+  // Suggest a date range that covers all the fake fixtures (today → 7 weeks ahead)
+  const from = daysFromNow(0, '00:00').slice(0, 10);
+  const to = daysFromNow(49, '00:00').slice(0, 10);
+  console.log(`Date range example: from=${from}&to=${to}\n`);
 }
 
 async function clean() {
