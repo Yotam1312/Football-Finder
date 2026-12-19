@@ -2,7 +2,6 @@ import express from 'express';
 import morgan from 'morgan';
 import helmet from 'helmet';
 import cors from 'cors';
-import rateLimit from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/health.routes';
 import adminRoutes from './routes/admin.routes';
@@ -15,6 +14,7 @@ import contactRoutes from './routes/contact.routes';
 import uploadRoutes from './routes/upload.routes';
 import stadiumRoutes from './routes/stadium.routes';
 import { LOCAL_UPLOAD_DIR } from './controllers/upload.controller';
+import { generalLimiter } from './middleware/rateLimit.middleware';
 
 const app = express();
 
@@ -36,16 +36,10 @@ app.use(express.json());
 // 5. Parse httpOnly cookies — required to read req.cookies.token in auth middleware
 app.use(cookieParser());
 
-// 6. Rate limiting — max 100 requests per 15 minutes per IP
-// This protects against brute force and scraping
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100,
-  message: { error: 'Too many requests, please try again later.' },
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-app.use(limiter);
+// 6. Rate limiting — max 500 requests per 15 minutes per IP
+// This protects against scraping. Login, register, and contact have a stricter
+// limit on top of this (see rateLimit.middleware.ts and their route files).
+app.use(generalLimiter);
 
 // Serve locally saved photo uploads (only used when Azure Blob Storage is not configured)
 app.use('/uploads', express.static(LOCAL_UPLOAD_DIR));
