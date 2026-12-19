@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useMatchSearch } from '../hooks/useMatchSearch';
 import { MatchCard } from '../components/MatchCard';
+import { MultiGameResults } from '../components/MultiGameResults';
 import { SkeletonMatchCard } from '../components/SkeletonMatchCard';
 import type { Match } from '../types';
 
@@ -54,7 +55,17 @@ const containerVariants = {
   visible: { transition: { staggerChildren: 0.08 } },
 };
 
+// ResultsPage — picks the results view based on the URL:
+//   ?mode=multi&city=..&from=..&to=..&city=..  -> Multi-Game trip results, grouped per city (Phase 25)
+//   ?city=..&from=..&to=..                      -> classic single-city results
+// The two views are separate components so each one's hooks always run in the same order.
 export const ResultsPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  return searchParams.get('mode') === 'multi' ? <MultiGameResults /> : <SingleGameResults />;
+};
+
+// Single-city search results — city + date range, time-of-day filters, pagination
+const SingleGameResults: React.FC = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
 
