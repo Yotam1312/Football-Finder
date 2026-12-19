@@ -56,7 +56,7 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 
 - [x] **Phase 24: Code Cleanup & Tech Debt** - Remove dead files, orphaned queries, and fix validation gaps left from v2.2 (completed 2026-03-29)
 - [x] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page (completed 2026-12-19)
-- [ ] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules)
+- [x] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules) (completed 2026-12-19)
 - [ ] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section
 - [ ] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link
 
@@ -109,10 +109,10 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 26-01: DB — add `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON fields to Stadium model; run Prisma migration; update API response
-- [ ] 26-02: Frontend — green hero header with floating team identity card
-- [ ] 26-03: Frontend — 4-tab navigation bar and Transport tab content
-- [ ] 26-04: Frontend — Matchday Guide, Food & Drink, and Stadium Rules tab content; empty states; mobile responsiveness
+- [x] 26-01: DB — add `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON fields to Stadium model; run Prisma migration; update API response
+- [x] 26-02: Frontend — green hero header with floating team identity card
+- [x] 26-03: Frontend — 4-tab navigation bar and Transport tab content
+- [x] 26-04: Frontend — Matchday Guide, Food & Drink, and Stadium Rules tab content; empty states; mobile responsiveness
 
 ### Phase 27: Stadium Guide Hub Redesign
 **Goal**: The Stadium Guide hub (`/stadiums`) has a refreshed visual identity — a branded header, stadium cards showing team crests and capacity, and a Featured Stadiums section at the top
@@ -157,6 +157,6 @@ Plans:
 | 19–23. Stadium Guide | v2.2 | 9/9 | Complete | 2026-03-27 |
 | 24. Code Cleanup & Tech Debt | v2.3 | 2/2 | Complete | 2026-03-29 |
 | 25. Multi-Game Search | v2.3 | 3/3 | Complete | 2026-12-19 |
-| 26. Stadium Detail Redesign | v2.3 | 0/4 | Not started | - |
+| 26. Stadium Detail Redesign | v2.3 | 4/4 | Complete | 2026-12-19 |
 | 27. Stadium Guide Hub Redesign | v2.3 | 0/2 | Not started | - |
 | 28. FanBase Team Page Redesign | v2.3 | 0/3 | Not started | - |

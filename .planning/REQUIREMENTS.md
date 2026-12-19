@@ -37,15 +37,15 @@
 
 ### Stadium Detail Page Redesign
 
-- [ ] **STAD-DETAIL-01**: Stadium detail page (`/stadiums/:id`) has a green hero header with a floating team identity card (team logo, stadium name, city, home team — logo floats half-on/half-off the header)
-- [ ] **STAD-DETAIL-02**: Stadium detail page uses a 4-tab navigation bar: Transport, Matchday Guide, Food & Drink, Stadium Rules; each tab has a line-art icon
-- [ ] **STAD-DETAIL-03**: Transport tab shows a 3-column card grid: Public Transit (metro/bus/train steps), Driving & Parking, and Address (with prominent green "Open in Google Maps" button); collapses to 1-column on mobile
-- [ ] **STAD-DETAIL-04**: Matchday Guide tab shows a vertical arrival timeline (e.g., -3h, -2h, 0h) on the left and two pro-tip cards on the right (e.g., "Download the App", "Cashless Stadium")
-- [ ] **STAD-DETAIL-05**: Food & Drink tab shows inside-stadium options and local recommendations in a two-column split; food categories use icons; includes a "Find Nearby Pubs" external link/button
-- [ ] **STAD-DETAIL-06**: Stadium Rules tab shows bag policy as a checklist with green ✓ / red ✗ icons, and prohibited items as a multi-column list with red ✗ icons; "Important Policies" uses a red-tinted alert header
-- [ ] **STAD-DETAIL-07**: Stadium model gains `matchdayGuide`, `foodAndDrink`, and `stadiumRules` JSON fields; Prisma migration runs; `GET /api/stadiums/:id` returns these fields
-- [ ] **STAD-DETAIL-08**: All new tab content sections are hidden gracefully (empty state message) when their data is null
-- [ ] **STAD-DETAIL-09**: Stadium detail layout is fully responsive; all tab content collapses from multi-column to single-column on mobile
+- [x] **STAD-DETAIL-01**: Stadium detail page (`/stadiums/:id`) has a green hero header with a floating team identity card (team logo, stadium name, city, home team — logo floats half-on/half-off the header)
+- [x] **STAD-DETAIL-02**: Stadium detail page uses a 4-tab navigation bar: Transport, Matchday Guide, Food & Drink, Stadium Rules; each tab has a line-art icon
+- [x] **STAD-DETAIL-03**: Transport tab shows a 3-column card grid: Public Transit (metro/bus/train steps), Driving & Parking, and Address (with prominent green "Open in Google Maps" button); collapses to 1-column on mobile
+- [x] **STAD-DETAIL-04**: Matchday Guide tab shows a vertical arrival timeline (e.g., -3h, -2h, 0h) on the left and two pro-tip cards on the right (e.g., "Download the App", "Cashless Stadium")
+- [x] **STAD-DETAIL-05**: Food & Drink tab shows inside-stadium options and local recommendations in a two-column split; food categories use icons; includes a "Find Nearby Pubs" external link/button
+- [x] **STAD-DETAIL-06**: Stadium Rules tab shows bag policy as a checklist with green ✓ / red ✗ icons, and prohibited items as a multi-column list with red ✗ icons; "Important Policies" uses a red-tinted alert header
+- [x] **STAD-DETAIL-07**: Stadium model gains `matchdayGuide`, `foodAndDrink`, and `stadiumRules` JSON fields; Prisma migration runs; `GET /api/stadiums/:id` returns these fields
+- [x] **STAD-DETAIL-08**: All new tab content sections are hidden gracefully (empty state message) when their data is null
+- [x] **STAD-DETAIL-09**: Stadium detail layout is fully responsive; all tab content collapses from multi-column to single-column on mobile
 
 ### FanBase Team Page Redesign
 
@@ -100,15 +100,15 @@
 | SEARCH-04 | Phase 25 | Complete |
 | SEARCH-05 | Phase 25 | Complete |
 | SEARCH-06 | Phase 25 | Complete |
-| STAD-DETAIL-01 | Phase 26 | Pending |
-| STAD-DETAIL-02 | Phase 26 | Pending |
-| STAD-DETAIL-03 | Phase 26 | Pending |
-| STAD-DETAIL-04 | Phase 26 | Pending |
-| STAD-DETAIL-05 | Phase 26 | Pending |
-| STAD-DETAIL-06 | Phase 26 | Pending |
-| STAD-DETAIL-07 | Phase 26 | Pending |
-| STAD-DETAIL-08 | Phase 26 | Pending |
-| STAD-DETAIL-09 | Phase 26 | Pending |
+| STAD-DETAIL-01 | Phase 26 | Complete |
+| STAD-DETAIL-02 | Phase 26 | Complete |
+| STAD-DETAIL-03 | Phase 26 | Complete |
+| STAD-DETAIL-04 | Phase 26 | Complete |
+| STAD-DETAIL-05 | Phase 26 | Complete |
+| STAD-DETAIL-06 | Phase 26 | Complete |
+| STAD-DETAIL-07 | Phase 26 | Complete |
+| STAD-DETAIL-08 | Phase 26 | Complete |
+| STAD-DETAIL-09 | Phase 26 | Complete |
 | STAD-HUB-01 | Phase 27 | Pending |
 | STAD-HUB-02 | Phase 27 | Pending |
 | STAD-HUB-03 | Phase 27 | Pending |

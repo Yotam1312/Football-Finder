@@ -5,13 +5,13 @@ milestone_name: — Multi-Game Search & UX Overhaul
 status: in-progress
 stopped_at: Completed 24-02-PLAN.md
 last_updated: "2026-03-29T08:37:26.000Z"
-last_activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
+last_activity: 2026-12-19 — Completed Phase 26 (tabbed stadium detail page)
 progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 13
   completed_plans: 5
-  percent: 40
+  percent: 60
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** A traveler or local types a city and date range and instantly sees every football match happening there — no Googling, no scattered sites.
-**Current focus:** v2.3 — Phase 26 (Stadium Detail Redesign) ready to plan
+**Current focus:** v2.3 — Phase 27 (Stadium Guide Hub Redesign) ready to plan
 
 ## Current Position
 
-Phase: 25 of 28 (Multi-Game Search)
+Phase: 26 of 28 (Stadium Detail Redesign)
 Plan: 3 of 3 (Complete)
-Status: Phase 25 complete
-Last activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
+Status: Phase 26 complete
+Last activity: 2026-12-19 — Completed Phase 26 (tabbed stadium detail page)
 
-Progress: [████░░░░░░] 40%
+Progress: [██████░░░░] 60%
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ Progress: [████░░░░░░] 40%
 - v2.2: Leaflet + OpenStreetMap for maps — no API key, free, interactive
 - v2.3: Phase 25 (Multi-Game Search) gets its own backend endpoint — parallel city queries, grouped response
 - [Phase 25]: GET /api/matches/multi-search uses repeated city/from/to query params (shareable URL, same as single search); max 10 legs per trip; results page switches on ?mode=multi
+- [Phase 26]: Tab content stored as 3 nullable JSON columns on Stadium; active tab lives in ?tab= (same pattern as FanBase team page); each tab shows an empty state when its JSON is null
 - [Phase 24]: Removed haversineKm, nearbyStadiums, and pubRecPosts as dead code with no active consumers; kept gettingTherePosts and primaryTeam as active fields
 - [Phase 24 P02]: transportType validation uses local VALID_TRANSPORT_TYPES constant (not Prisma enum import) — matches existing postType validation pattern; getTeamById derives stadiumId with separate findFirst query, same pattern as getTeamsByLeague
 
@@ -66,7 +67,7 @@ Progress: [████░░░░░░] 40%
 - Add transport data to stadium records (CSV/SQL) — user-managed after Phase 19 migration
 - Add lat/lng coordinates to stadium records — user-managed
 - Seed stadium `capacity` values after Phase 27 migration (STAD-HUB-04)
-- Seed `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON data per stadium after Phase 26 migration
+- Seed `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON data per stadium (demo content for Emirates + Anfield via `npm run seed:stadium-guide` — needs real verification)
 - Pre-flight for global league expansion (v3.0): upgrade API-Football plan, verify league IDs, MLS timezone table
 
 ### Blockers/Concerns
