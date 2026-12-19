@@ -55,7 +55,7 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 ## Phases
 
 - [x] **Phase 24: Code Cleanup & Tech Debt** - Remove dead files, orphaned queries, and fix validation gaps left from v2.2 (completed 2026-03-29)
-- [ ] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page
+- [x] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page (completed 2026-12-19)
 - [ ] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules)
 - [ ] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section
 - [ ] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link
@@ -91,9 +91,9 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 25-01: Backend — multi-city search endpoint (accepts array of city + date pairs, returns grouped results)
-- [ ] 25-02: Frontend — toggle UI, multi-leg form inputs, add/remove leg controls
-- [ ] 25-03: Frontend — grouped results page with per-city sections and per-section empty states
+- [x] 25-01: Backend — multi-city search endpoint (accepts array of city + date pairs, returns grouped results)
+- [x] 25-02: Frontend — toggle UI, multi-leg form inputs, add/remove leg controls
+- [x] 25-03: Frontend — grouped results page with per-city sections and per-section empty states
 
 ### Phase 26: Stadium Detail Redesign
 **Goal**: Stadium detail pages have a redesigned hero header and a 4-tab navigation layout (Transport, Matchday Guide, Food & Drink, Stadium Rules) backed by new DB fields, with all tab content responsive and gracefully hidden when data is absent
@@ -156,7 +156,7 @@ Plans:
 | 14–18. Admin Auth → Getting There FanBase | v2.1 | 7/7 | Complete | 2026-03-24 |
 | 19–23. Stadium Guide | v2.2 | 9/9 | Complete | 2026-03-27 |
 | 24. Code Cleanup & Tech Debt | v2.3 | 2/2 | Complete | 2026-03-29 |
-| 25. Multi-Game Search | v2.3 | 0/3 | Not started | - |
+| 25. Multi-Game Search | v2.3 | 3/3 | Complete | 2026-12-19 |
 | 26. Stadium Detail Redesign | v2.3 | 0/4 | Not started | - |
 | 27. Stadium Guide Hub Redesign | v2.3 | 0/2 | Not started | - |
 | 28. FanBase Team Page Redesign | v2.3 | 0/3 | Not started | - |

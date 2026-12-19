@@ -8,10 +8,10 @@ last_updated: "2026-03-29T08:37:26.000Z"
 last_activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 13
-  completed_plans: 2
-  percent: 20
+  completed_plans: 5
+  percent: 40
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** A traveler or local types a city and date range and instantly sees every football match happening there — no Googling, no scattered sites.
-**Current focus:** v2.3 — Phase 25 (Multi-Game Search) ready to plan
+**Current focus:** v2.3 — Phase 26 (Stadium Detail Redesign) ready to plan
 
 ## Current Position
 
-Phase: 24 of 28 (Code Cleanup & Tech Debt)
-Plan: 2 of 2 (Complete)
-Status: Phase 24 complete
+Phase: 25 of 28 (Multi-Game Search)
+Plan: 3 of 3 (Complete)
+Status: Phase 25 complete
 Last activity: 2026-03-29 — Completed Phase 24 Plan 02 (transportType validation + Stadium Guide link + codebase review)
 
-Progress: [██░░░░░░░░] 20%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [██░░░░░░░░] 20%
 - v2.2: JSON fields for stadium transport data (airport, travel times, budget, payment) — flexible schema without migrations per content update
 - v2.2: Leaflet + OpenStreetMap for maps — no API key, free, interactive
 - v2.3: Phase 25 (Multi-Game Search) gets its own backend endpoint — parallel city queries, grouped response
+- [Phase 25]: GET /api/matches/multi-search uses repeated city/from/to query params (shareable URL, same as single search); max 10 legs per trip; results page switches on ?mode=multi
 - [Phase 24]: Removed haversineKm, nearbyStadiums, and pubRecPosts as dead code with no active consumers; kept gettingTherePosts and primaryTeam as active fields
 - [Phase 24 P02]: transportType validation uses local VALID_TRANSPORT_TYPES constant (not Prisma enum import) — matches existing postType validation pattern; getTeamById derives stadiumId with separate findFirst query, same pattern as getTeamsByLeague
 

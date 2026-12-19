@@ -21,12 +21,12 @@
 
 ### Multi-Game Search
 
-- [ ] **SEARCH-01**: Homepage search form has a "Single Game / Multiple Games" toggle; Single Game mode is the default and behaves identically to current behavior
-- [ ] **SEARCH-02**: Selecting "Multiple Games" expands the form to show multiple city + date-range input pairs
-- [ ] **SEARCH-03**: User can add more city/date legs with an "Add Game" button (minimum 2, no hard maximum)
-- [ ] **SEARCH-04**: User can remove any individual leg (except when only one leg remains in the set)
-- [ ] **SEARCH-05**: Searching in Multiple Games mode returns results grouped into separate sections per city (e.g., "London — 3 matches", "Madrid — 2 matches"), each with its own match list
-- [ ] **SEARCH-06**: Empty results per city show a per-section "No matches found" state rather than a full-page empty state
+- [x] **SEARCH-01**: Homepage search form has a "Single Game / Multiple Games" toggle; Single Game mode is the default and behaves identically to current behavior
+- [x] **SEARCH-02**: Selecting "Multiple Games" expands the form to show multiple city + date-range input pairs
+- [x] **SEARCH-03**: User can add more city/date legs with an "Add Game" button (starts with 2 legs; capped at 10 legs per trip to bound database queries per request — decided in Phase 25)
+- [x] **SEARCH-04**: User can remove any individual leg (except when only one leg remains in the set)
+- [x] **SEARCH-05**: Searching in Multiple Games mode returns results grouped into separate sections per city (e.g., "London — 3 matches", "Madrid — 2 matches"), each with its own match list
+- [x] **SEARCH-06**: Empty results per city show a per-section "No matches found" state rather than a full-page empty state
 
 ### Stadium Guide Hub Redesign
 
@@ -94,12 +94,12 @@
 | CLEAN-06 | Phase 24 | Complete |
 | CLEAN-07 | Phase 24 | Complete |
 | CLEAN-08 | Phase 24 | Complete |
-| SEARCH-01 | Phase 25 | Pending |
-| SEARCH-02 | Phase 25 | Pending |
-| SEARCH-03 | Phase 25 | Pending |
-| SEARCH-04 | Phase 25 | Pending |
-| SEARCH-05 | Phase 25 | Pending |
-| SEARCH-06 | Phase 25 | Pending |
+| SEARCH-01 | Phase 25 | Complete |
+| SEARCH-02 | Phase 25 | Complete |
+| SEARCH-03 | Phase 25 | Complete |
+| SEARCH-04 | Phase 25 | Complete |
+| SEARCH-05 | Phase 25 | Complete |
+| SEARCH-06 | Phase 25 | Complete |
 | STAD-DETAIL-01 | Phase 26 | Pending |
 | STAD-DETAIL-02 | Phase 26 | Pending |
 | STAD-DETAIL-03 | Phase 26 | Pending |
