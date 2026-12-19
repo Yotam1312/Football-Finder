@@ -63,6 +63,24 @@ export interface MatchDetail extends Match {
 }
 
 // ─────────────────────────────────────────────
+// MULTI-GAME SEARCH TYPES (Phase 25)
+// ─────────────────────────────────────────────
+
+// One stop on a multi-city trip: a city and the dates the user is there.
+// Dates are YYYY-MM-DD strings, same as the single-city search.
+export interface TripLeg {
+  city: string;
+  from: string;
+  to: string;
+}
+
+// One result group returned by GET /api/matches/multi-search — a leg plus its matches
+export interface TripLegResult extends TripLeg {
+  matches: Match[];
+  total: number;
+}
+
+// ─────────────────────────────────────────────
 // FANBASE TYPES (Phase 3)
 // ─────────────────────────────────────────────
 

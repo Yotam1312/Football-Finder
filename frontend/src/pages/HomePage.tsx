@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { TripLegsInput } from '../components/TripLegsInput';
+import type { TripLeg } from '../types';
 
 // Returns a YYYY-MM-DD date string for today + offsetDays in the browser's local time.
 // We use local time because the user thinks in terms of their local calendar.
@@ -62,10 +64,20 @@ const TESTIMONIALS = [
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
-  // Form state
+  // Search mode — 'single' is the classic one-city search (the default),
+  // 'multi' is the Multi-Game trip search across several cities (Phase 25)
+  const [searchMode, setSearchMode] = useState<'single' | 'multi'>('single');
+
+  // Single-search form state
   const [city, setCity] = useState('');
   const [from, setFrom] = useState('');
   const [to,   setTo]   = useState('');
+
+  // Multi-Game form state — a trip starts with two empty legs
+  const [legs, setLegs] = useState<TripLeg[]>([
+    { city: '', from: '', to: '' },
+    { city: '', from: '', to: '' },
+  ]);
 
   // Testimonials carousel — auto-advances every 3 seconds
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -115,6 +127,21 @@ export const HomePage: React.FC = () => {
   // The results page reads these params — no state is passed directly.
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (searchMode === 'multi') {
+      // Multi-Game: mode=multi plus one city/from/to group per leg, in trip order.
+      // The results page reads them back with searchParams.getAll().
+      if (legs.some(leg => !leg.city.trim() || !leg.from || !leg.to)) return;
+      const params = new URLSearchParams({ mode: 'multi' });
+      for (const leg of legs) {
+        params.append('city', leg.city.trim());
+        params.append('from', leg.from);
+        params.append('to', leg.to);
+      }
+      navigate(`/results?${params}`);
+      return;
+    }
+
     if (!city || !from || !to) return;
     const params = new URLSearchParams({ city, from, to });
     navigate(`/results?${params}`);
@@ -205,86 +232,120 @@ export const HomePage: React.FC = () => {
             onSubmit={handleSubmit}
             className="bg-white rounded-2xl p-4 md:p-6 shadow-xl text-left space-y-4 overflow-hidden"
           >
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
-              <input
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="e.g. London, Munich, Madrid"
-                className="w-full max-w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
-                required
-              />
-              {locationError && (
-                <p className="text-red-500 text-xs mt-1">{locationError}</p>
-              )}
-            </div>
-
-            {/* Quick-select date chips — one click fills From/To without typing */}
-            <div className="flex flex-wrap gap-2">
-              {quickSelectChips.map((chip) => (
+            {/* Single Game / Multiple Games toggle — a two-option segmented control */}
+            <div className="grid grid-cols-2 gap-1 bg-gray-100 rounded-lg p-1" role="group" aria-label="Search mode">
+              {(['single', 'multi'] as const).map((mode) => (
                 <button
-                  key={chip.id}
+                  key={mode}
                   type="button"
-                  onClick={chip.onClick}
+                  onClick={() => setSearchMode(mode)}
+                  aria-pressed={searchMode === mode}
                   className={
-                    // Active chip gets a solid green background; inactive chips are outlined
-                    activeChip === chip.id
-                      ? 'px-4 py-1.5 rounded-full text-sm font-medium bg-green-600 text-white border border-green-600 transition-colors'
-                      : 'px-4 py-1.5 rounded-full text-sm font-medium bg-white text-green-700 border border-green-400 hover:bg-green-50 transition-colors'
+                    searchMode === mode
+                      ? 'py-2 rounded-md text-sm font-semibold bg-white text-green-700 shadow-sm transition-colors'
+                      : 'py-2 rounded-md text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors'
                   }
                 >
-                  {chip.label}
+                  {mode === 'single' ? 'Single Game' : 'Multiple Games'}
                 </button>
               ))}
             </div>
 
-            {/* flex-col on mobile (stacked), flex-row on sm+ (side by side) */}
-            {/* box-sizing: border-box inline style is required — iOS Safari ignores Tailwind's
-                preflight reset for date inputs, causing them to overflow their container */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1 min-w-0">
-                <label className="block text-sm font-medium text-gray-700 mb-1">From</label>
-                <input
-                  type="date"
-                  value={from}
-                  onChange={(e) => setFrom(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  style={{ boxSizing: 'border-box', WebkitAppearance: 'none', appearance: 'none' }}
-                  required
-                />
-              </div>
-              <div className="flex-1 min-w-0">
-                <label className="block text-sm font-medium text-gray-700 mb-1">To</label>
-                <input
-                  type="date"
-                  value={to}
-                  onChange={(e) => setTo(e.target.value)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
-                  style={{ boxSizing: 'border-box', WebkitAppearance: 'none', appearance: 'none' }}
-                  required
-                />
-              </div>
-            </div>
+            {searchMode === 'multi' ? (
+              <>
+                {/* Multi-Game mode — one city + date range per stop on the trip */}
+                <TripLegsInput legs={legs} onChange={setLegs} />
+                <button
+                  type="submit"
+                  className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors min-h-[48px]"
+                >
+                  Find Matches
+                </button>
+              </>
+            ) : (
+              <>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                  <input
+                    type="text"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="e.g. London, Munich, Madrid"
+                    className="w-full max-w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                    required
+                  />
+                  {locationError && (
+                    <p className="text-red-500 text-xs mt-1">{locationError}</p>
+                  )}
+                </div>
 
-            {/* Two buttons: "Use Current Location" (outline) + "Find Matches" (solid green) */}
-            {/* flex-col on mobile so buttons get full width; sm:flex-row side-by-side on wider screens */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={handleUseLocation}
-                disabled={locationLoading}
-                className="flex-1 border border-green-600 text-green-600 hover:bg-green-50 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-60 min-h-[48px]"
-              >
-                {locationLoading ? 'Locating...' : 'Use Current Location'}
-              </button>
-              <button
-                type="submit"
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors min-h-[48px]"
-              >
-                Find Matches
-              </button>
-            </div>
+                {/* Quick-select date chips — one click fills From/To without typing */}
+                <div className="flex flex-wrap gap-2">
+                  {quickSelectChips.map((chip) => (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      onClick={chip.onClick}
+                      className={
+                        // Active chip gets a solid green background; inactive chips are outlined
+                        activeChip === chip.id
+                          ? 'px-4 py-1.5 rounded-full text-sm font-medium bg-green-600 text-white border border-green-600 transition-colors'
+                          : 'px-4 py-1.5 rounded-full text-sm font-medium bg-white text-green-700 border border-green-400 hover:bg-green-50 transition-colors'
+                      }
+                    >
+                      {chip.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* flex-col on mobile (stacked), flex-row on sm+ (side by side) */}
+                {/* box-sizing: border-box inline style is required — iOS Safari ignores Tailwind's
+                    preflight reset for date inputs, causing them to overflow their container */}
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="flex-1 min-w-0">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">From</label>
+                    <input
+                      type="date"
+                      value={from}
+                      onChange={(e) => setFrom(e.target.value)}
+                      className="w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                      style={{ boxSizing: 'border-box', WebkitAppearance: 'none', appearance: 'none' }}
+                      required
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">To</label>
+                    <input
+                      type="date"
+                      value={to}
+                      onChange={(e) => setTo(e.target.value)}
+                      className="w-full border border-gray-300 rounded-lg px-3 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500"
+                      style={{ boxSizing: 'border-box', WebkitAppearance: 'none', appearance: 'none' }}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Two buttons: "Use Current Location" (outline) + "Find Matches" (solid green) */}
+                {/* flex-col on mobile so buttons get full width; sm:flex-row side-by-side on wider screens */}
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    onClick={handleUseLocation}
+                    disabled={locationLoading}
+                    className="flex-1 border border-green-600 text-green-600 hover:bg-green-50 font-medium py-3 px-4 rounded-lg transition-colors disabled:opacity-60 min-h-[48px]"
+                  >
+                    {locationLoading ? 'Locating...' : 'Use Current Location'}
+                  </button>
+                  <button
+                    type="submit"
+                    className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors min-h-[48px]"
+                  >
+                    Find Matches
+                  </button>
+                </div>
+              </>
+            )}
           </motion.form>
         </div>
       </section>
