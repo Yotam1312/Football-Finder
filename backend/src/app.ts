@@ -14,6 +14,7 @@ import usersRoutes from './routes/users.routes';
 import contactRoutes from './routes/contact.routes';
 import uploadRoutes from './routes/upload.routes';
 import stadiumRoutes from './routes/stadium.routes';
+import { LOCAL_UPLOAD_DIR } from './controllers/upload.controller';
 
 const app = express();
 
@@ -45,6 +46,9 @@ const limiter = rateLimit({
   legacyHeaders: false,
 });
 app.use(limiter);
+
+// Serve locally saved photo uploads (only used when Azure Blob Storage is not configured)
+app.use('/uploads', express.static(LOCAL_UPLOAD_DIR));
 
 // Routes
 app.use('/api', healthRoutes);

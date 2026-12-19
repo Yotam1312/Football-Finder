@@ -1,6 +1,9 @@
 node_modules/
 .env
 dist/
+
+# Locally saved photo uploads (local development only)
+backend/uploads/
 *.log
 .DS_Store
 
