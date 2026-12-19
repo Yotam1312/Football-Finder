@@ -18,7 +18,9 @@ Beyond discovery, each team has a **FanBase** — a community space where fans s
 - Full match detail — teams, venue, local kick-off time, standings, and ticket links
 - Google Maps directions to every stadium
 - FanBase pages for every team — browse by Country → League → Team or search directly
-- Community posts organized by type: Seat Tips, Pubs & Food, Local Crowd, I'm Going
+- Community posts organized by type: Seat Tips (with photos), Pubs & Food, Local Crowd, I'm Going, Getting There
+- Stadium Guide — searchable stadium directory with an interactive map and a full transport guide per stadium
+- Accounts with Google sign-in or email + password — post, upvote, edit, and save favorite teams
 - No account needed to browse — fully public
 
 ---
@@ -96,10 +98,11 @@ England · Spain · Germany · Italy · France — top 2 leagues per country, 10
 
 ## Roadmap
 
-| Phase | Description | Status |
+| Version | Description | Status |
 |---|---|---|
-| 1 — Foundation | Backend, database schema, nightly fixture sync | ✅ Complete |
-| 2 — Match Discovery | City search, results page, match detail page | ✅ Complete |
-| 3 — FanBase Browse | Team navigation and community post feeds | ✅ Complete |
-| 4 — Auth & Posting | Email verification, post creation, full accounts | 🔜 Next |
-| 5 — Polish & Launch | Mobile audit, transportation guide, public launch | 🔜 Planned |
+| v1.0 — Foundation & Launch | Match search, match details, FanBase browsing and posting, accounts | ✅ Shipped |
+| v2.0 — Global & Real-Time | Google sign-in, photo uploads, date and time filters, mobile bottom nav | ✅ Shipped |
+| v2.1 — Transport & Polish | Match page redesign, transport guide, Getting There community tips | ✅ Shipped |
+| v2.2 — Stadium Guide | Stadium directory, stadium pages with map and full transport guide | ✅ Shipped |
+| v2.3 — Multi-Game Search & UX Overhaul | Tech debt cleanup ✅ · multi-city trip search · stadium page tabs · Stadium Guide and FanBase redesigns | 🚧 In progress |
+| v3.0 — Global Leagues | South America, MLS, Asia, live scores | 🔜 Planned |
