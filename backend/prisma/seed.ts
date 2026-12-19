@@ -15,6 +15,7 @@
  *   node -r ts-node/register prisma/seed.ts
  */
 
+import 'dotenv/config'; // Load DATABASE_URL from backend/.env
 import { PrismaClient, PostType, Prisma } from '@prisma/client';
 
 const prisma = new PrismaClient();
