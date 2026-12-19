@@ -1,0 +1,21 @@
+# Local development database — PostgreSQL 16 in Docker.
+# Start it with:  docker compose up -d
+# Stop it with:   docker compose down        (data is kept in the "pgdata" volume)
+# Wipe all data:  docker compose down -v
+#
+# Matches the DATABASE_URL in backend/.env.example.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: football
+      POSTGRES_PASSWORD: football
+      POSTGRES_DB: football_finder
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
