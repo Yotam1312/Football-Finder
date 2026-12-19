@@ -1,17 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import type { AuthUser } from '../types';
-
-// The shape of values available to all components via useAuth()
-interface AuthContextValue {
-  user: AuthUser | null;
-  isLoading: boolean;
-  // Call this after login or set-password to re-fetch the current user from the API
-  refreshAuth: () => void;
-  // Calls POST /api/auth/logout, then clears the user from state
-  logout: () => Promise<void>;
-}
-
-const AuthContext = React.createContext<AuthContextValue | null>(null);
+import { AuthContext } from './authContextValue';
 
 // AuthProvider wraps the entire app and keeps track of who is logged in.
 // On every app load it calls GET /api/auth/me — if a valid cookie exists,
@@ -55,12 +44,4 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       {children}
     </AuthContext.Provider>
   );
-};
-
-// useAuth — call this inside any component to access auth state.
-// Throws if used outside AuthProvider (should never happen in normal usage).
-export const useAuth = (): AuthContextValue => {
-  const ctx = React.useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
-  return ctx;
 };

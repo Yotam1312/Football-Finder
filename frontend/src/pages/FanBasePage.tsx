@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useFanbaseCountries } from '../hooks/useFanbaseCountries';
 import { useFanbaseLeagues } from '../hooks/useFanbaseLeagues';
 import { useFanbaseTeams } from '../hooks/useFanbaseTeams';
 import { CountryGrid } from '../components/fanbase/CountryGrid';
@@ -27,7 +26,6 @@ export const FanBasePage: React.FC = () => {
     : undefined;
 
   // Fetch data — hooks are conditional via the enabled flag internally
-  const { data: _countriesData } = useFanbaseCountries();
   const { data: leaguesData, isLoading: leaguesLoading } = useFanbaseLeagues(countryName);
   const { data: teamsData, isLoading: teamsLoading } = useFanbaseTeams(leagueParam);
 

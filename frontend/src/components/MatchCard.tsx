@@ -9,8 +9,8 @@ interface MatchCardProps {
   match: Match;
 }
 
-// Animation variant for a single card — used by the staggered list in ResultsPage
-export const cardVariants = {
+// Animation variant for a single card — fades and slides each card in
+const cardVariants = {
   hidden:  { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
 };

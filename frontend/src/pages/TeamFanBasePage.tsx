@@ -7,7 +7,7 @@ import { TeamLogo } from '../components/TeamLogo';
 import { PostFeed } from '../components/fanbase/PostFeed';
 import { CreatePostModal } from '../components/fanbase/CreatePostModal';
 import { AuthGateModal } from '../components/fanbase/AuthGateModal';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import type { Post, PostType } from '../types';
 
 // Maps URL tab slugs to PostType enum values used by the API's ?type= filter.
