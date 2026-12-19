@@ -27,12 +27,64 @@ Beyond discovery, each team has a **FanBase** — a community space where fans s
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18 + TypeScript + Vite + Tailwind CSS |
+| Frontend | React 19 + TypeScript + Vite + Tailwind CSS |
 | Backend | Node.js + Express + TypeScript |
 | Database | PostgreSQL on Azure via Prisma ORM |
 | Match Data | API-Football — nightly sync across 10 leagues |
 | Animations | Framer Motion |
 | Deployment | Azure (backend + DB) · Vercel (frontend) |
+
+---
+
+## Run Locally
+
+Everything runs on your machine — no cloud services needed. Photos are saved to `backend/uploads/` and the contact form uses a free Ethereal test inbox.
+
+**Requirements:** Node.js 20+, and either Docker or a local PostgreSQL 16.
+
+```bash
+# 1. Install dependencies
+npm install
+npm install --prefix backend
+npm install --prefix frontend
+
+# 2. Start the database (PostgreSQL 16 in Docker)
+docker compose up -d
+
+# 3. Create the backend config — the defaults work as-is for local development
+cp backend/.env.example backend/.env
+
+# 4. Create the database tables
+npm run db:migrate --prefix backend
+
+# 5. Fill the database (see "Data" below)
+npm run seed:demo-matches --prefix backend
+
+# 6. Start backend (port 3001) + frontend (port 5173)
+npm run dev
+```
+
+Open **http://localhost:5173** and search for `london`, `manchester`, `liverpool`, or `newcastle upon tyne`.
+
+> **No Docker?** Install PostgreSQL 16 and create the same user and database that `docker-compose.yml` uses:
+> `CREATE USER football WITH PASSWORD 'football' CREATEDB;` then `CREATE DATABASE football_finder OWNER football;`
+
+### Data
+
+| Command (run in `backend/`) | What it does | Needs |
+|---|---|---|
+| `npm run seed:demo-matches` | Premier League teams, stadiums, and 16 fake upcoming matches (dates relative to today) | Nothing |
+| `npm run sync` | Real fixtures + standings for all 10 leagues from API-Football | `API_FOOTBALL_KEY` in `.env` |
+| `npm run seed:fanbase` | Demo FanBase users and posts | Teams in the DB (demo matches or sync) |
+| `npm run seed:stadium-transport` | Demo transport guides for Emirates, Barcelona, Allianz Arena, Anfield | Stadiums in the DB |
+
+On the free API-Football plan the sync is capped at season 2024 (all past matches) — use the demo matches to see upcoming games. Run `node prisma/seed-test-matches.js --clean` and then seed again to move the demo dates forward.
+
+### Tests
+
+```bash
+npm test --prefix backend      # needs the local database running
+```
 
 ---
 
