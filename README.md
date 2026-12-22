@@ -108,5 +108,5 @@ England · Spain · Germany · Italy · France — top 2 leagues per country, 10
 | v2.0 — Global & Real-Time | Google sign-in, photo uploads, date and time filters, mobile bottom nav | ✅ Shipped |
 | v2.1 — Transport & Polish | Match page redesign, transport guide, Getting There community tips | ✅ Shipped |
 | v2.2 — Stadium Guide | Stadium directory, stadium pages with map and full transport guide | ✅ Shipped |
-| v2.3 — Multi-Game Search & UX Overhaul | Tech debt cleanup ✅ · multi-city trip search ✅ · stadium page tabs · Stadium Guide and FanBase redesigns | 🚧 In progress |
+| v2.3 — Multi-Game Search & UX Overhaul | Tech debt cleanup · multi-city trip search · stadium page tabs · Stadium Guide and FanBase redesigns | ✅ Complete |
 | v3.0 — Global Leagues | South America, MLS, Asia, live scores | 🔜 Planned |

@@ -49,14 +49,14 @@
 
 ### FanBase Team Page Redesign
 
-- [ ] **FAN-01**: FanBase team page has a redesigned header: team crest, "[Team Name] FanBase" title, "Community tips and experiences from fellow fans" tagline, and a prominent green "+ Add Your Tip" button
-- [ ] **FAN-02**: Post type filter renders as horizontal scrollable pills: All, Where to Sit, Local Crowd, Pubs & Food, I'm Going (mapping to existing post types SEAT_TIP, GENERAL, PUB_RECOMMENDATION, IM_GOING)
-- [ ] **FAN-03**: Selecting a filter pill shows only posts of that type; "All" shows all post types combined
-- [ ] **FAN-04**: Each category shows a contextual empty state when no posts exist ("No posts in this category yet — Be the first to share your experience!")
-- [ ] **FAN-05**: "Where to Sit" empty state includes a photo-share placeholder with dashed border, camera icon, and "Share Your Seat" button
-- [ ] **FAN-06**: "Pubs & Food" empty state includes a "Recommend a Place" CTA with location pin icon
-- [ ] **FAN-07**: "+ Add Your Tip" and category-specific CTA buttons verify authentication before opening the submission modal; unauthenticated users are prompted to sign in
-- [ ] **FAN-08**: Getting There tab / section co-exists with the new pill filter system (not removed)
+- [x] **FAN-01**: FanBase team page has a redesigned header: team crest, "[Team Name] FanBase" title, "Community tips and experiences from fellow fans" tagline, and a prominent green "+ Add Your Tip" button
+- [x] **FAN-02**: Post type filter renders as horizontal scrollable pills: All, Where to Sit, Local Crowd, Pubs & Food, I'm Going (mapping to existing post types SEAT_TIP, GENERAL_TIP, PUB_RECOMMENDATION, IM_GOING)
+- [x] **FAN-03**: Selecting a filter pill shows only posts of that type; "All" shows all post types combined
+- [x] **FAN-04**: Each category shows a contextual empty state when no posts exist ("No posts in this category yet — Be the first to share your experience!")
+- [x] **FAN-05**: "Where to Sit" empty state includes a photo-share placeholder with dashed border, camera icon, and "Share Your Seat" button
+- [x] **FAN-06**: "Pubs & Food" empty state includes a "Recommend a Place" CTA with location pin icon
+- [x] **FAN-07**: "+ Add Your Tip" and category-specific CTA buttons verify authentication before opening the submission modal; unauthenticated users are prompted to sign in
+- [x] **FAN-08**: Getting There tab / section co-exists with the new pill filter system (not removed)
 
 ---
 
@@ -113,11 +113,11 @@
 | STAD-HUB-02 | Phase 27 | Complete |
 | STAD-HUB-03 | Phase 27 | Complete |
 | STAD-HUB-04 | Phase 27 | Complete |
-| FAN-01 | Phase 28 | Pending |
-| FAN-02 | Phase 28 | Pending |
-| FAN-03 | Phase 28 | Pending |
-| FAN-04 | Phase 28 | Pending |
-| FAN-05 | Phase 28 | Pending |
-| FAN-06 | Phase 28 | Pending |
-| FAN-07 | Phase 28 | Pending |
-| FAN-08 | Phase 28 | Pending |
+| FAN-01 | Phase 28 | Complete |
+| FAN-02 | Phase 28 | Complete |
+| FAN-03 | Phase 28 | Complete |
+| FAN-04 | Phase 28 | Complete |
+| FAN-05 | Phase 28 | Complete |
+| FAN-06 | Phase 28 | Complete |
+| FAN-07 | Phase 28 | Complete |
+| FAN-08 | Phase 28 | Complete |

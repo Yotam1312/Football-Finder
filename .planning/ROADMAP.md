@@ -6,7 +6,7 @@
 - [x] **v2.0 — Global & Real-Time** — OAuth, Photo Upload, Date Filters, UI Polish, Mobile Feel (5 phases, 12 plans) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.0-ROADMAP.md)
 - [x] **v2.1 — Transport & Polish** — Admin auth, match detail polish, transport guide redesign, stadium transport component, community transport tips (5 phases, 7 plans, 10/10 requirements) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.1-ROADMAP.md)
 - [x] **v2.2 — Stadium Guide** — Stadium directory hub, individual stadium pages with Leaflet map + full transport guide, canonical page structure (5 phases, 9 plans, 21/21 requirements) — *Shipped 2026-03-27* — [Archive](.planning/milestones/v2.2-ROADMAP.md)
-- 🚧 **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases) — *In progress*
+- [x] **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases, 14 plans, 35/35 requirements) — *Completed 2026-12-22*
 
 ---
 
@@ -48,7 +48,7 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 
 ---
 
-### 🚧 v2.3 — Multi-Game Search & UX Overhaul (Phases 24-28)
+### ✅ v2.3 — Multi-Game Search & UX Overhaul (Phases 24-28) — COMPLETE 2026-12-22
 
 **Milestone Goal:** Introduce multi-city trip planning search, redesign Stadium Detail and FanBase team pages with richer content tabs and filter pills, refresh the Stadium Guide hub card design, and eliminate all known tech debt from v2.2.
 
@@ -58,7 +58,7 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 - [x] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page (completed 2026-12-19)
 - [x] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules) (completed 2026-12-19)
 - [x] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section (completed 2026-12-22)
-- [ ] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link
+- [x] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link (completed 2026-12-22)
 
 ## Phase Details
 
@@ -140,12 +140,12 @@ Plans:
   4. The "Where to Sit" empty state includes a dashed-border photo placeholder with a camera icon and "Share Your Seat" button; the "Pubs & Food" empty state includes a "Recommend a Place" CTA with a location pin icon
   5. Clicking "+ Add Your Tip" or a category CTA while unauthenticated prompts the user to sign in rather than opening the submission modal
   6. The Getting There tab/section remains accessible alongside the new filter pill system
-**Plans**: TBD
+**Plans**: 3 plans (frontend only — no API changes; Getting There kept as a sixth pill)
 
 Plans:
-- [ ] 28-01: Frontend — redesigned header with crest, title, tagline, and "+ Add Your Tip" button
-- [ ] 28-02: Frontend — horizontal filter pills with post type filtering logic
-- [ ] 28-03: Frontend — category-specific empty states (including "Where to Sit" photo placeholder and "Pubs & Food" CTA); auth guard on CTA buttons
+- [x] 28-01: Frontend — redesigned header with crest, title, tagline, and "+ Add Your Tip" button
+- [x] 28-02: Frontend — horizontal filter pills with post type filtering logic
+- [x] 28-03: Frontend — category-specific empty states (including "Where to Sit" photo placeholder and "Pubs & Food" CTA); auth guard on CTA buttons
 
 ## Progress
 
@@ -159,4 +159,4 @@ Plans:
 | 25. Multi-Game Search | v2.3 | 3/3 | Complete | 2026-12-19 |
 | 26. Stadium Detail Redesign | v2.3 | 4/4 | Complete | 2026-12-19 |
 | 27. Stadium Guide Hub Redesign | v2.3 | 2/2 | Complete | 2026-12-22 |
-| 28. FanBase Team Page Redesign | v2.3 | 0/3 | Not started | - |
+| 28. FanBase Team Page Redesign | v2.3 | 3/3 | Complete | 2026-12-22 |
