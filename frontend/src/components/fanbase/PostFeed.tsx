@@ -3,27 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import type { Post } from '../../types';
 import { PostCard } from './PostCard';
 import { SkeletonCard } from '../SkeletonCard';
-
-
-// Tab configuration — single source of truth so no magic strings are scattered around.
-const TABS = [
-  { slug: 'all',           label: 'All' },
-  { slug: 'seat-tips',     label: 'Seat Tips' },
-  { slug: 'pubs-food',     label: 'Pubs & Food' },
-  { slug: 'local-crowd',   label: 'Local Crowd' },
-  { slug: 'getting-there', label: 'Getting There' },
-  { slug: 'im-going',      label: "I'm Going" },
-];
-
-// Encouraging per-tab empty state messages — each is specific to what that tab shows.
-const EMPTY_MESSAGES: Record<string, string> = {
-  'all':           'No community posts yet for this team. Check back soon!',
-  'seat-tips':     'No seat tips yet. Be the first to share where to sit!',
-  'pubs-food':     'No pub recommendations yet. Know a good spot near the ground?',
-  'local-crowd':   'No local tips yet. Be the first to share match-day advice!',
-  'getting-there': 'No transport tips yet. Know a good way to get here?',
-  'im-going':      "Nobody's announced they're going yet. Are you?",
-};
+import { PostFilterPills } from './PostFilterPills';
+import { CategoryEmptyState } from './CategoryEmptyState';
 
 // Number of posts per page — must match the backend PAGE_SIZE constant
 const PAGE_SIZE = 10;
@@ -40,35 +21,23 @@ interface PostFeedProps {
   teamId: string | undefined;
   postType: string | undefined;
   onEdit: (post: Post) => void;
+  // Used by the empty-state buttons (Share Your Seat, Recommend a Place, ...)
+  onAddTip: () => void;
 }
 
-// PostFeed renders the tab bar, animated post list, per-tab empty states, and pagination.
+// PostFeed renders the filter pills, animated post list, per-category empty states, and pagination.
 // The parent (TeamFanBasePage) owns the URL state and passes it down as props.
 export const PostFeed: React.FC<PostFeedProps> = ({
   activeTab, onTabChange, posts, isLoading, total, page, onPageChange,
-  teamId, postType, onEdit,
+  teamId, postType, onEdit, onAddTip,
 }) => {
   const isEmpty = !isLoading && posts.length === 0;
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
   return (
     <div>
-      {/* Tab bar — highlights the active tab with a green underline border */}
-      <div className="flex gap-1 border-b border-gray-200 mb-6 overflow-x-auto">
-        {TABS.map(tab => (
-          <button
-            key={tab.slug}
-            onClick={() => onTabChange(tab.slug)}
-            className={`px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors border-b-2 -mb-px min-h-[48px] ${
-              activeTab === tab.slug
-                ? 'border-green-500 text-green-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      {/* Filter pills (Phase 28) — the active pill is kept in the URL by the parent */}
+      <PostFilterPills activeTab={activeTab} onTabChange={onTabChange} />
 
       {/* Tab content — AnimatePresence causes the old tab to fade out before the new one fades in */}
       <AnimatePresence mode="wait">
@@ -86,18 +55,8 @@ export const PostFeed: React.FC<PostFeedProps> = ({
             </div>
           )}
 
-          {/* Empty state — specific encouraging message for each tab */}
-          {isEmpty && (
-            <div className="text-center py-16 px-4">
-              <p className="text-gray-400 text-4xl mb-4">🏟️</p>
-              <p className="text-gray-600 font-medium mb-2">
-                {EMPTY_MESSAGES[activeTab] ?? EMPTY_MESSAGES['all']}
-              </p>
-              <p className="text-gray-400 text-sm">
-                Use the "+ Add Your Tip" button above to be the first!
-              </p>
-            </div>
-          )}
+          {/* Empty state — each category has its own message and call to action */}
+          {isEmpty && <CategoryEmptyState activeTab={activeTab} onAddTip={onAddTip} />}
 
           {/* Post list — rendered once data arrives and is non-empty */}
           {!isLoading && posts.length > 0 && (

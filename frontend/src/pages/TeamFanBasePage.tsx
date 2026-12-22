@@ -3,8 +3,8 @@ import { useParams, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useFanbaseTeam } from '../hooks/useFanbaseTeam';
 import { useFanbasePosts } from '../hooks/useFanbasePosts';
-import { TeamLogo } from '../components/TeamLogo';
 import { PostFeed } from '../components/fanbase/PostFeed';
+import { TeamFanBaseHeader } from '../components/fanbase/TeamFanBaseHeader';
 import { CreatePostModal } from '../components/fanbase/CreatePostModal';
 import { AuthGateModal } from '../components/fanbase/AuthGateModal';
 import { useAuth } from '../hooks/useAuth';
@@ -23,6 +23,7 @@ const TAB_TO_POST_TYPE: Record<string, string | undefined> = {
 
 // Team FanBase page — the destination users reach from the hub or search.
 // Phase 4 additions: heart icon for Level 3 favorites, upvote/edit/delete on posts.
+// Phase 28 redesign: green header with floating team card, filter pills, per-category empty states.
 export const TeamFanBasePage: React.FC = () => {
   const { teamId } = useParams<{ teamId: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -119,7 +120,7 @@ export const TeamFanBasePage: React.FC = () => {
     setEditPost(null);
   };
 
-  // Handles clicking the "+ Add Your Tip" button.
+  // Handles clicking "+ Add Your Tip" or an empty-state button (Share Your Seat, Recommend a Place).
   // Level 3 (full account) is required to post. Guests and Level 2 users
   // (email-only accounts from the old hybrid flow) see the AuthGateModal
   // directing them to register or log in.
@@ -161,70 +162,18 @@ export const TeamFanBasePage: React.FC = () => {
       transition={{ duration: 0.2, ease: 'easeInOut' }}
       className="min-h-screen bg-gray-50 pb-20 md:pb-0"
     >
+      {/* Header — crest, "[Team] FanBase" title, tagline, and the Add Your Tip button */}
+      <TeamFanBaseHeader
+        team={team}
+        isLoading={teamLoading}
+        showFavorite={user?.level === 3}
+        isFavorited={isFavorited}
+        onToggleFavorite={handleToggleFavorite}
+        onAddTip={handleAddTipClick}
+      />
+
       <div className="max-w-3xl mx-auto px-4 py-8">
-        {/* Breadcrumb back link to the FanBase hub */}
-        <Link to="/fanbase" className="text-sm text-gray-500 hover:text-green-600 transition-colors mb-6 inline-block">
-          ← FanBase Hub
-        </Link>
-
-        {/* Team header card — shows logo, name, total post count, and heart icon for Level 3 */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
-          {teamLoading ? (
-            // Skeleton placeholder while team data loads
-            <div className="flex items-center gap-4 animate-pulse">
-              <div className="w-16 h-16 bg-gray-200 rounded-full" />
-              <div className="space-y-2">
-                <div className="h-6 bg-gray-200 rounded w-48" />
-                <div className="h-4 bg-gray-200 rounded w-24" />
-              </div>
-            </div>
-          ) : team ? (
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <TeamLogo team={team} size="lg" />
-                <div>
-                  {/* Team name with optional heart icon for Level 3 users */}
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-2xl font-bold text-gray-900">{team.name}</h1>
-                    {/* Heart icon — only shown to Level 3 users */}
-                    {/* p-2 gives a ~44px touch area around the 24px icon — close enough to 48px */}
-                    {user?.level === 3 && (
-                      <button
-                        onClick={handleToggleFavorite}
-                        className="text-2xl transition-colors p-2 -m-2"
-                        title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
-                      >
-                        {isFavorited ? '❤️' : '🤍'}
-                      </button>
-                    )}
-                  </div>
-                  <p className="text-gray-500 text-sm mt-0.5">
-                    FanBase · {team._count.posts} {team._count.posts === 1 ? 'post' : 'posts'}
-                  </p>
-                  {/* Stadium Guide link — only shown when the team has a known stadium */}
-                  {team.stadiumId != null && (
-                    <Link
-                      to={`/stadiums/${team.stadiumId}`}
-                      className="text-sm text-green-600 hover:underline mt-0.5 inline-block"
-                    >
-                      Stadium Guide →
-                    </Link>
-                  )}
-                </div>
-              </div>
-
-              {/* Add button — guests see AuthGateModal; logged-in users see CreatePostModal */}
-              <button
-                onClick={handleAddTipClick}
-                className="flex-shrink-0 bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors min-h-[48px]"
-              >
-                + Add Your Tip
-              </button>
-            </div>
-          ) : null}
-        </div>
-
-        {/* Post feed — tabs, animated content, empty states, and pagination */}
+        {/* Post feed — filter pills, animated content, empty states, and pagination */}
         <PostFeed
           activeTab={activeTab}
           onTabChange={handleTabChange}
@@ -236,6 +185,7 @@ export const TeamFanBasePage: React.FC = () => {
           teamId={teamId}
           postType={postType}
           onEdit={handleEditPost}
+          onAddTip={handleAddTipClick}
         />
       </div>
 
