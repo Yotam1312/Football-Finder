@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v2.3
-milestone_name: — Multi-Game Search & UX Overhaul
-status: complete
-stopped_at: Completed Phase 28 (v2.3 milestone complete)
+milestone: v2.4
+milestone_name: — Community Safety & Account Polish
+status: in_progress
+stopped_at: Phase 29 verified, reviewed and recorded (steps 6–8) — waiting for user approval to commit + open PR (step 9)
 last_updated: "2026-12-22T00:00:00.000Z"
-last_activity: 2026-12-22 — Completed Phase 28 (FanBase team page redesign) — v2.3 milestone complete
+last_activity: 2026-12-22 — Phase 29 verified (145 tests, browser checklist), code review fixes applied, summaries written
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 14
-  completed_plans: 14
+  total_phases: 1
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
   percent: 100
 ---
 
@@ -21,16 +21,20 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** A traveler or local types a city and date range and instantly sees every football match happening there — no Googling, no scattered sites.
-**Current focus:** v2.3 complete — next: plan the next milestone (e.g. cloud deployment on AWS)
+**Current focus:** v2.4 Phase 29 — commit per plan and open the PR (branch `phase-29-community-safety-account-polish`)
 
 ## Current Position
 
-Phase: 28 of 28 (FanBase Team Page Redesign)
-Plan: 3 of 3 (Complete)
-Status: Milestone v2.3 complete
-Last activity: 2026-12-22 — Completed Phase 28 (FanBase team page redesign) — v2.3 milestone complete
+Phase: 29 of 29 (Community Safety & Account Polish) — milestone v2.4
+Branch: phase-29-community-safety-account-polish
+Plans: 29-01 backend ✓, 29-02 frontend ✓ — SUMMARY files written
+Workflow step: 8 done (record) → next: step 9 Finish (needs user approval)
+Next actions:
+  1. User approves → commits on the phase branch: chore (workflow hooks), feat(29-01), feat(29-02), docs(29)
+  2. Push branch, open PR to main; after merge mark milestone v2.4 complete
+Last activity: 2026-12-22 — Verified (tsc, 145/145 tests, lint, build, API run, browser checklist 7/7); code-review fixes (exact ADMIN_EMAILS match, non-blocking reset email, race fixes)
 
-Progress: [██████████] 100%
+Progress v2.4: [██████████] 2/2 plans verified
 
 ## Performance Metrics
 
@@ -61,6 +65,7 @@ Progress: [██████████] 100%
 - [Phase 28]: FanBase team page reuses the stadium-page hero layout; filter pills keep the old ?tab= slugs so existing links work; empty-state CTAs reuse the tab's pre-selected post type and the existing AuthGateModal for guests
 - [Phase 27]: Featured Stadiums = top 6 by capacity from GET /api/stadiums/featured (stadiums without capacity skipped; section hidden when empty); hub hero switched from slate to the brand green
 - [Phase 26]: Tab content stored as 3 nullable JSON columns on Stadium; active tab lives in ?tab= (same pattern as FanBase team page); each tab shows an empty state when its JSON is null
+- [Phase 29]: Admins = exact-match emails in ADMIN_EMAILS (no role column); posts auto-hide at 3 reports via Post.reported; reset tokens SHA-256 hashed, 1 h, single use; known limitations listed in 29-01-SUMMARY.md
 - [Phase 24]: Removed haversineKm, nearbyStadiums, and pubRecPosts as dead code with no active consumers; kept gettingTherePosts and primaryTeam as active fields
 - [Phase 24 P02]: transportType validation uses local VALID_TRANSPORT_TYPES constant (not Prisma enum import) — matches existing postType validation pattern; getTeamById derives stadiumId with separate findFirst query, same pattern as getTeamsByLeague
 
@@ -70,6 +75,7 @@ Progress: [██████████] 100%
 - Add lat/lng coordinates to stadium records — user-managed
 - Verify stadium `capacity` values (approximate figures seeded via `npm run seed:stadium-capacity`)
 - Seed `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON data per stadium (demo content for Emirates + Anfield via `npm run seed:stadium-guide` — needs real verification)
+- Phase 29 follow-ups (see 29-01/29-02 SUMMARY → Known Limitations): permanent "Keep", sign out sessions on reset, Escape-to-close on report modal
 - Pre-flight for global league expansion (v3.0): upgrade API-Football plan, verify league IDs, MLS timezone table
 
 ### Blockers/Concerns
