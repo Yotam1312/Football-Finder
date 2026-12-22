@@ -7,7 +7,7 @@
 - [x] **v2.1 — Transport & Polish** — Admin auth, match detail polish, transport guide redesign, stadium transport component, community transport tips (5 phases, 7 plans, 10/10 requirements) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.1-ROADMAP.md)
 - [x] **v2.2 — Stadium Guide** — Stadium directory hub, individual stadium pages with Leaflet map + full transport guide, canonical page structure (5 phases, 9 plans, 21/21 requirements) — *Shipped 2026-03-27* — [Archive](.planning/milestones/v2.2-ROADMAP.md)
 - [x] **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases, 14 plans, 35/35 requirements) — *Completed 2026-12-22* — [Archive](.planning/milestones/v2.3-ROADMAP.md)
-- [ ] **v2.4 — Community Safety & Account Polish** — Post reporting + moderation, forgot password, My Teams, error screen, page titles (1 phase, 2 plans, 10 requirements) — *Phase 29 complete, PR to main pending*
+- [x] **v2.4 — Community Safety & Account Polish** — Post reporting + moderation, forgot password, My Teams, error screen, page titles (1 phase, 2 plans, 10/10 requirements) — *Completed 2026-12-22 (PR #3)*
 
 ---
 
@@ -60,7 +60,7 @@ See: [.planning/milestones/v2.3-ROADMAP.md](.planning/milestones/v2.3-ROADMAP.md
 
 ---
 
-### 🚧 v2.4 — Community Safety & Account Polish (Phase 29) — IN PROGRESS
+### ✅ v2.4 — Community Safety & Account Polish (Phase 29) — COMPLETE (2026-12-22, PR #3)
 
 **Milestone Goal:** Make the community safe to open up (fans can report bad posts, admins can review them) and close the account and UX gaps found in the 2026-12-22 project review: forgot password, saved teams on the profile, a crash screen, and per-page browser titles.
 
