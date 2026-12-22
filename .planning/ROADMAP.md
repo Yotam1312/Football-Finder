@@ -57,7 +57,7 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 - [x] **Phase 24: Code Cleanup & Tech Debt** - Remove dead files, orphaned queries, and fix validation gaps left from v2.2 (completed 2026-03-29)
 - [x] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page (completed 2026-12-19)
 - [x] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules) (completed 2026-12-19)
-- [ ] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section
+- [x] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section (completed 2026-12-22)
 - [ ] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link
 
 ## Phase Details
@@ -123,11 +123,11 @@ Plans:
   2. Each stadium card shows the team crest, stadium name, city, and capacity (capacity is hidden gracefully when null)
   3. A "Featured Stadiums" section appears at the top of the hub, showcasing the most iconic or largest stadiums before the full directory
   4. Prisma migration has run; the Stadium model has a nullable `capacity` field and `GET /api/stadiums`, `/api/stadiums/search` and `/api/stadiums/:id` return it
-**Plans**: TBD
+**Plans**: 2 plans (Featured list served by a new `GET /api/stadiums/featured` — top 6 by capacity)
 
 Plans:
-- [ ] 27-01: DB — add `capacity Int?` to Stadium model; run Prisma migration; return `capacity` from stadium endpoints; add to frontend types; seed capacity values (user-managed, like coordinates)
-- [ ] 27-02: Frontend — hub branded header, updated stadium cards (crest + capacity), Featured Stadiums section
+- [x] 27-01: DB — add `capacity Int?` to Stadium model; run Prisma migration; return `capacity` from stadium endpoints; add to frontend types; seed capacity values (user-managed, like coordinates)
+- [x] 27-02: Frontend — hub branded header, updated stadium cards (crest + capacity), Featured Stadiums section
 
 ### Phase 28: FanBase Team Page Redesign
 **Goal**: The FanBase team page has a redesigned header, horizontal filter pills for post types, category-specific empty states with contextual CTAs, and co-exists with the existing Getting There tab
@@ -158,5 +158,5 @@ Plans:
 | 24. Code Cleanup & Tech Debt | v2.3 | 2/2 | Complete | 2026-03-29 |
 | 25. Multi-Game Search | v2.3 | 3/3 | Complete | 2026-12-19 |
 | 26. Stadium Detail Redesign | v2.3 | 4/4 | Complete | 2026-12-19 |
-| 27. Stadium Guide Hub Redesign | v2.3 | 0/2 | Not started | - |
+| 27. Stadium Guide Hub Redesign | v2.3 | 2/2 | Complete | 2026-12-22 |
 | 28. FanBase Team Page Redesign | v2.3 | 0/3 | Not started | - |
