@@ -2,10 +2,10 @@
 gsd_state_version: 1.0
 milestone: v2.4
 milestone_name: — Community Safety & Account Polish
-status: in_progress
-stopped_at: Phase 29 verified, reviewed and recorded (steps 6–8) — waiting for user approval to commit + open PR (step 9)
+status: complete
+stopped_at: Completed Phase 29 (v2.4 milestone complete, PR #3 merged)
 last_updated: "2026-12-22T00:00:00.000Z"
-last_activity: 2026-12-22 — Phase 29 verified (145 tests, browser checklist), code review fixes applied, summaries written
+last_activity: 2026-12-22 — PR #3 merged to main — v2.4 milestone complete
 progress:
   total_phases: 1
   completed_phases: 1
@@ -21,18 +21,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** A traveler or local types a city and date range and instantly sees every football match happening there — no Googling, no scattered sites.
-**Current focus:** v2.4 Phase 29 — commit per plan and open the PR (branch `phase-29-community-safety-account-polish`)
+**Current focus:** v2.4 complete — next: scope the next milestone (step 1 of the workflow)
 
 ## Current Position
 
 Phase: 29 of 29 (Community Safety & Account Polish) — milestone v2.4
-Branch: phase-29-community-safety-account-polish
-Plans: 29-01 backend ✓, 29-02 frontend ✓ — SUMMARY files written
-Workflow step: 8 done (record) → next: step 9 Finish (needs user approval)
+Status: Milestone v2.4 complete — PR #3 merged to main 2026-12-22
+Plans: 29-01 backend ✓, 29-02 frontend ✓
+Workflow step: 9 done → next phase starts at step 1 (Scope)
 Next actions:
-  1. User approves → commits on the phase branch: chore (workflow hooks), feat(29-01), feat(29-02), docs(29)
-  2. Push branch, open PR to main; after merge mark milestone v2.4 complete
-Last activity: 2026-12-22 — Verified (tsc, 145/145 tests, lint, build, API run, browser checklist 7/7); code-review fixes (exact ADMIN_EMAILS match, non-blocking reset email, race fixes)
+  1. Pick the next milestone (candidates: Phase 29 follow-ups in 29-01/29-02 SUMMARY → Known Limitations, frontend tests, privacy/terms pages, v3.0 league expansion)
+Last activity: 2026-12-22 — PR #3 merged to main — v2.4 milestone complete
 
 Progress v2.4: [██████████] 2/2 plans verified
 
