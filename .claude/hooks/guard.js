@@ -48,15 +48,37 @@ process.stdin.on('end', () => {
     }
 
     // ── 2. git commit / push on main ─────────────────────────────────────
-    if (/\bgit\b[^\n|;&]*\b(commit|push)\b/.test(cmd)) {
-      let branch = '';
-      try {
-        branch = execSync('git branch --show-current', { cwd: projectDir, encoding: 'utf8' }).trim();
-      } catch {
-        // not a git repo or git missing — nothing to protect
+    // Each part of a chained command ("a; b && c | d") is checked on its own,
+    // so one allowed part can't let another part through.
+    const parts = cmd.split(/[\n;&|]+/);
+
+    let branch = null; // looked up only when needed
+    const currentBranch = () => {
+      if (branch === null) {
+        try {
+          branch = execSync('git branch --show-current', { cwd: projectDir, encoding: 'utf8' }).trim();
+        } catch {
+          branch = ''; // not a git repo or git missing — nothing to protect
+        }
+      }
+      return branch;
+    };
+
+    for (const part of parts) {
+      if (!/\bgit\b.*\b(commit|push)\b/.test(part)) continue;
+
+      const namesMain = /(:main\b|\smain\b)/.test(part);
+
+      // Deleting finished branches on the remote ("git push origin --delete old-branch")
+      // is clean-up, not a change to main — allowed from any branch, unless it targets main.
+      if (/\bpush\b.*(\s--delete\b|\s-d\b)/.test(part)) {
+        if (namesMain) {
+          block('Blocked by project hook: never delete the main branch.');
+        }
+        continue;
       }
 
-      if (branch === 'main') {
+      if (currentBranch() === 'main') {
         block(
           'Blocked by project hook: you are on main. Work happens on a phase branch ' +
           '(git switch -c phase-NN-short-name), then a PR to main.'
@@ -64,7 +86,7 @@ process.stdin.on('end', () => {
       }
 
       // Pushing a feature branch onto main, e.g. "git push origin HEAD:main" or "git push origin main"
-      if (/\bgit\b[^\n|;&]*\bpush\b[^\n|;&]*(:main\b|\s(origin\s+)?main\b)/.test(cmd)) {
+      if (/\bpush\b/.test(part) && namesMain) {
         block('Blocked by project hook: never push to main directly — open a pull request instead.');
       }
     }
