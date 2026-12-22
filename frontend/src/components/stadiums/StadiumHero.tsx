@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, MapPin, Navigation, Shield } from 'lucide-react';
+import { ChevronLeft, MapPin, Navigation, Shield, Users } from 'lucide-react';
+import { formatCapacity } from '../../utils/formatCapacity';
 
 interface StadiumHeroProps {
   name: string;
   city: string;
+  capacity: number | null;
   mapsUrl: string;
   primaryTeam: { id: number; name: string; logoUrl: string | null } | null;
 }
@@ -12,7 +14,7 @@ interface StadiumHeroProps {
 // Stadium page header (Phase 26, STAD-DETAIL-01).
 // A green hero band with a white "identity card" floating over its bottom edge.
 // The team crest sits half on and half off the top of the card.
-export const StadiumHero: React.FC<StadiumHeroProps> = ({ name, city, mapsUrl, primaryTeam }) => (
+export const StadiumHero: React.FC<StadiumHeroProps> = ({ name, city, capacity, mapsUrl, primaryTeam }) => (
   <>
     {/* Green hero band — same gradient as the homepage hero */}
     <section
@@ -47,6 +49,14 @@ export const StadiumHero: React.FC<StadiumHeroProps> = ({ name, city, mapsUrl, p
         <div className="flex items-center justify-center gap-1.5 text-gray-500 text-sm mt-1">
           <MapPin className="w-4 h-4" />
           <span>{city}</span>
+          {/* Capacity (Phase 27) — left out until seeded */}
+          {capacity !== null && (
+            <>
+              <span className="text-gray-300">·</span>
+              <Users className="w-4 h-4" />
+              <span>{formatCapacity(capacity)} seats</span>
+            </>
+          )}
         </div>
         {primaryTeam && (
           <Link

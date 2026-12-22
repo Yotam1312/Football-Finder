@@ -62,6 +62,7 @@ npm run db:migrate --prefix backend
 
 # 5. Fill the database (see "Data" below)
 npm run seed:demo-matches --prefix backend
+npm run seed:stadium-capacity --prefix backend   # optional — shows Featured Stadiums on the hub
 
 # 6. Start backend (port 3001) + frontend (port 5173)
 npm run dev
@@ -81,6 +82,7 @@ Open **http://localhost:5173** and search for `london`, `manchester`, `liverpool
 | `npm run seed:fanbase` | Demo FanBase users and posts | Teams in the DB (demo matches or sync) |
 | `npm run seed:stadium-transport` | Demo transport guides for Emirates, Barcelona, Allianz Arena, Anfield | Stadiums in the DB |
 | `npm run seed:stadium-guide` | Demo Matchday Guide, Food & Drink, and Stadium Rules tabs for Emirates and Anfield | Stadiums in the DB |
+| `npm run seed:stadium-capacity` | Seating capacities for well-known stadiums (powers Featured Stadiums on the hub) | Stadiums in the DB |
 
 On the free API-Football plan the sync is capped at season 2024 (all past matches) — use the demo matches to see upcoming games. Run `node prisma/seed-test-matches.js --clean` and then seed again to move the demo dates forward.
 

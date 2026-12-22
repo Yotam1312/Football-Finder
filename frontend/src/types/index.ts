@@ -102,10 +102,12 @@ export interface TeamSearchResult {
 }
 
 // Shape returned by GET /api/stadiums?leagueId=X — used by the Stadium Guide browse grid.
+// GET /api/stadiums/featured (Phase 27) returns the same shape, largest stadiums first.
 export interface StadiumBrowseResult {
   id: number;
   name: string;
   city: string;
+  capacity: number | null; // Phase 27 — null until seeded
   team: { id: number; name: string; logoUrl: string | null } | null;
 }
 
@@ -115,6 +117,7 @@ export interface StadiumSearchResult {
   id: number;
   name: string;
   city: string;
+  capacity: number | null;
   googleMapsUrl: string | null;
   latitude: number | null;
   longitude: number | null;
@@ -196,6 +199,7 @@ export interface StadiumDetail {
   googleMapsUrl: string | null;
   latitude: number | null;
   longitude: number | null;
+  capacity: number | null; // Seating capacity (Phase 27)
   // Transport (Phase 15)
   nearbyMetros: string[];
   nearbyTrains: string[];

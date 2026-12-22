@@ -72,7 +72,7 @@ export const StadiumDetailPage: React.FC = () => {
   }
 
   const { stadium } = data;
-  const { name, city, googleMapsUrl, primaryTeam } = stadium;
+  const { name, city, capacity, googleMapsUrl, primaryTeam } = stadium;
 
   // Build a Google Maps fallback URL if the DB doesn't have one
   const mapsUrl = googleMapsUrl ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${city}`)}`;
@@ -85,7 +85,7 @@ export const StadiumDetailPage: React.FC = () => {
       transition={{ duration: 0.2, ease: 'easeInOut' }}
       className="min-h-screen bg-gray-100 pb-20 md:pb-0"
     >
-      <StadiumHero name={name} city={city} mapsUrl={mapsUrl} primaryTeam={primaryTeam} />
+      <StadiumHero name={name} city={city} capacity={capacity} mapsUrl={mapsUrl} primaryTeam={primaryTeam} />
 
       <div className="max-w-4xl mx-auto px-4 pt-6 pb-10">
         <StadiumTabBar activeTab={activeTab} onChange={handleTabChange} />
