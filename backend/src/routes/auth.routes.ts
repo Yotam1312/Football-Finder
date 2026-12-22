@@ -15,6 +15,15 @@ router.post('/register', strictLimiter, authController.register);
 // strictLimiter: max 20 attempts per 15 minutes per IP — slows down password guessing.
 router.post('/login', strictLimiter, authController.login);
 
+// POST /api/auth/forgot-password
+// Emails a single-use reset link (valid 1 hour). Always returns the same message.
+// strictLimiter: stops someone flooding an inbox with reset emails.
+router.post('/forgot-password', strictLimiter, authController.forgotPassword);
+
+// POST /api/auth/reset-password
+// Sets a new password using the token from the reset email, then signs the user in.
+router.post('/reset-password', strictLimiter, authController.resetPassword);
+
 // POST /api/auth/logout
 // Clears the JWT cookie, ending the session.
 router.post('/logout', authController.logout);

@@ -12,6 +12,10 @@ router.post('/', requireLevel3, postsController.createPost);
 // Only users with a full account can upvote — email-only users are blocked by requireLevel3
 router.post('/:postId/upvote', requireLevel3, postsController.toggleUpvote);
 
+// POST /:postId/report — report a post for moderation (any signed-in user)
+// Hidden from feeds automatically after REPORTS_TO_HIDE reports; admins review on /admin
+router.post('/:postId/report', requireAuth, postsController.reportPost);
+
 // PUT /:postId — edit a post (requires any authenticated user, Level 2+)
 // Only the post's author can edit; controller enforces ownership check
 router.put('/:postId', requireAuth, postsController.editPost);

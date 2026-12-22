@@ -253,3 +253,80 @@ export const deletePost = async (req: Request, res: Response) => {
     res.status(500).json({ error: 'Failed to delete post' });
   }
 };
+
+// How many different users must report a post before it is hidden automatically.
+// Hiding on the first report would let one person hide any post they dislike;
+// waiting for three keeps that in check while bad posts still disappear fast.
+// Admins see every reported post on /admin either way.
+export const REPORTS_TO_HIDE = 3;
+
+// The reasons a user can pick in the Report dialog
+const VALID_REPORT_REASONS = ['Spam', 'Offensive', 'Misleading', 'Other'];
+
+// POST /api/posts/:postId/report
+// Reports a post for moderation (any signed-in user).
+// Body: { reason: 'Spam' | 'Offensive' | 'Misleading' | 'Other', details?: string }
+// Each user can report a post once (409 on a second try) and can't report their own post.
+// Returns { reported: true, hidden: boolean } — hidden is true once the post reached REPORTS_TO_HIDE.
+export const reportPost = async (req: Request, res: Response) => {
+  try {
+    const postId = parseInt(req.params.postId, 10);
+    if (isNaN(postId)) {
+      return res.status(400).json({ error: 'postId must be a number' });
+    }
+
+    const { reason, details } = req.body;
+    if (!reason || !VALID_REPORT_REASONS.includes(reason)) {
+      return res.status(400).json({
+        error: 'reason is required and must be one of: Spam, Offensive, Misleading, Other',
+      });
+    }
+    if (details !== undefined && (typeof details !== 'string' || details.length > 500)) {
+      return res.status(400).json({ error: 'details must be text of at most 500 characters' });
+    }
+
+    const userId = req.auth!.userId;
+
+    const post = await prisma.post.findUnique({ where: { id: postId } });
+    if (!post) {
+      return res.status(404).json({ error: 'Post not found' });
+    }
+
+    if (post.userId === userId) {
+      return res.status(400).json({ error: 'You cannot report your own post' });
+    }
+
+    // The compound key `postId_userId` comes from @@unique([postId, userId]) on PostReport
+    const existingReport = await prisma.postReport.findUnique({
+      where: { postId_userId: { postId, userId } },
+    });
+    if (existingReport) {
+      return res.status(409).json({ error: 'You have already reported this post' });
+    }
+
+    try {
+      await prisma.postReport.create({
+        data: { postId, userId, reason, details: details?.trim() || null },
+      });
+    } catch (err) {
+      // P2002 = unique rule broken: an identical report was saved a moment ago
+      // (e.g. a double click). Answer like the duplicate check above.
+      if ((err as { code?: string }).code === 'P2002') {
+        return res.status(409).json({ error: 'You have already reported this post' });
+      }
+      throw err;
+    }
+
+    // Hide the post once enough different users have reported it
+    const reportCount = await prisma.postReport.count({ where: { postId } });
+    const hidden = reportCount >= REPORTS_TO_HIDE;
+    if (hidden && !post.reported) {
+      await prisma.post.update({ where: { id: postId }, data: { reported: true } });
+    }
+
+    return res.status(201).json({ reported: true, hidden });
+  } catch (error) {
+    console.error('Error reporting post:', error);
+    res.status(500).json({ error: 'Failed to report post' });
+  }
+};

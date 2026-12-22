@@ -2,7 +2,10 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import prisma from '../config/database';
+import crypto from 'crypto';
 import { oauth2Client } from '../lib/google-oauth';
+import { isAdminEmail } from '../utils/isAdminEmail';
+import { sendPasswordResetEmail } from '../services/email.service';
 
 // Helper: set the JWT cookie on the response.
 // httpOnly prevents JavaScript from reading it (XSS protection).
@@ -174,6 +177,8 @@ export const getMe = async (req: Request, res: Response) => {
         favoriteClubId: user.favoriteClubId,
         accountType,
         level,
+        // isAdmin unlocks the moderation page (/admin) — controlled by ADMIN_EMAILS in .env
+        isAdmin: isAdminEmail(user.email),
       },
     });
   } catch (error) {
@@ -325,5 +330,121 @@ export const googleCallback = async (req: Request, res: Response): Promise<void>
   } catch (error) {
     console.error('Google OAuth callback error:', error);
     res.redirect(`${frontendUrl}/login?error=cancelled`);
+  }
+};
+
+// ── Forgot / reset password ────────────────────────────────────────────────
+
+// How long a reset link stays valid
+const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
+
+// We store only the SHA-256 hash of a reset token. The plain token exists only in the email link.
+const hashResetToken = (token: string): string =>
+  crypto.createHash('sha256').update(token).digest('hex');
+
+// POST /api/auth/forgot-password
+// Body: { email }
+// If an account with that email exists, emails it a single-use reset link.
+// Always answers with the same 200 message, so this form can't be used to find out
+// which emails are registered.
+export const forgotPassword = async (req: Request, res: Response) => {
+  const genericMessage = 'If an account exists for that email, a reset link is on its way.';
+
+  try {
+    const { email } = req.body;
+    if (!email || typeof email !== 'string') {
+      return res.status(400).json({ error: 'email is required' });
+    }
+
+    const user = await prisma.user.findUnique({ where: { email: email.trim() } });
+    if (!user) {
+      return res.status(200).json({ message: genericMessage });
+    }
+
+    // 32 random bytes → 64 hex characters: impossible to guess
+    const token = crypto.randomBytes(32).toString('hex');
+
+    // Replace any older unused links, so only the newest email works
+    await prisma.passwordResetToken.deleteMany({ where: { userId: user.id, usedAt: null } });
+    await prisma.passwordResetToken.create({
+      data: {
+        userId: user.id,
+        tokenHash: hashResetToken(token),
+        expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
+      },
+    });
+
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const resetUrl = `${frontendUrl}/reset-password?token=${token}`;
+
+    // Send the email without waiting for it: a slow or failed send must not change
+    // the response (a 500 or a delay would reveal that this account exists).
+    sendPasswordResetEmail(user.email, user.name, resetUrl).catch((err) => {
+      console.error('Failed to send password reset email:', err);
+    });
+
+    return res.status(200).json({ message: genericMessage });
+  } catch (error) {
+    console.error('Error in forgotPassword:', error);
+    res.status(500).json({ error: 'Failed to send reset email' });
+  }
+};
+
+// POST /api/auth/reset-password
+// Body: { token, password }
+// Checks the token (exists, not used, not expired), saves the new password,
+// marks the token as used, and signs the user in.
+export const resetPassword = async (req: Request, res: Response) => {
+  try {
+    const { token, password } = req.body;
+
+    if (!token || typeof token !== 'string' || !password || typeof password !== 'string') {
+      return res.status(400).json({ error: 'token and password are required' });
+    }
+
+    if (password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
+
+    const resetToken = await prisma.passwordResetToken.findUnique({
+      where: { tokenHash: hashResetToken(token) },
+      include: { user: true },
+    });
+
+    // Same message for "not found", "already used" and "expired" — the user's next step is the same
+    if (!resetToken || resetToken.usedAt || resetToken.expiresAt < new Date()) {
+      return res.status(400).json({ error: 'This reset link is invalid or has expired. Please request a new one.' });
+    }
+
+    // Claim the token first: this update only matches while usedAt is still null,
+    // so if two requests use the same link at the same moment only one of them wins.
+    const claimed = await prisma.passwordResetToken.updateMany({
+      where: { id: resetToken.id, usedAt: null },
+      data: { usedAt: new Date() },
+    });
+    if (claimed.count === 0) {
+      return res.status(400).json({ error: 'This reset link is invalid or has expired. Please request a new one.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await prisma.user.update({
+      where: { id: resetToken.userId },
+      data: { passwordHash: hashedPassword },
+    });
+
+    // Sign the user straight in — they just proved they own the email address
+    setAuthCookie(res, resetToken.userId, 3);
+
+    return res.status(200).json({
+      user: {
+        id: resetToken.user.id,
+        name: resetToken.user.name,
+        email: resetToken.user.email,
+        level: 3,
+      },
+    });
+  } catch (error) {
+    console.error('Error in resetPassword:', error);
+    res.status(500).json({ error: 'Failed to reset password' });
   }
 };
