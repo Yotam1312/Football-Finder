@@ -6,11 +6,13 @@ import { TeamLogo } from '../components/TeamLogo';
 import { StatBar } from '../components/StatBar';
 import { buildMapsUrl } from '../utils/buildMapsUrl';
 import { formatMatchDate, formatMatchTime } from '../utils/formatDate';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const MatchDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { data: match, isLoading, isError } = useMatchDetail(id);
+  useDocumentTitle(match ? `${match.homeTeam.name} vs ${match.awayTeam.name}` : null);
 
   // Loading skeleton — pulsing placeholders while the API call is in-flight
   if (isLoading) {

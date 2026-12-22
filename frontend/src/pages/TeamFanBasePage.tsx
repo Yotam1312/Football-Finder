@@ -9,6 +9,7 @@ import { CreatePostModal } from '../components/fanbase/CreatePostModal';
 import { AuthGateModal } from '../components/fanbase/AuthGateModal';
 import { useAuth } from '../hooks/useAuth';
 import type { Post, PostType } from '../types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Maps URL tab slugs to PostType enum values used by the API's ?type= filter.
 // 'all' maps to undefined so the API returns posts of every type (no filter applied).
@@ -60,6 +61,7 @@ export const TeamFanBasePage: React.FC = () => {
   const { data: postsData, isLoading: postsLoading } = useFanbasePosts(teamId, postType, page);
 
   const team  = teamData?.team;
+  useDocumentTitle(team ? `${team.name} FanBase` : 'FanBase');
   const posts = postsData?.posts ?? [];
   const total = postsData?.total ?? 0;
 

@@ -2,11 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // WelcomePage — shown once to new users after their first Google sign-in.
 // The backend redirects here (instead of /) when isNewUser === true in the OAuth callback.
 // No special guard needed — only new Google users are redirected here by the backend.
 export const WelcomePage: React.FC = () => {
+  useDocumentTitle('Welcome');
   const { user } = useAuth();
 
   return (

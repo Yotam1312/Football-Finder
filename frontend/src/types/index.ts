@@ -280,4 +280,35 @@ export interface AuthUser {
   favoriteClubId: number | null;
   avatarUrl: string | null;     // new — Google photo URL or custom upload (Phase 10)
   accountType: 'google' | 'email';  // new — controls password section visibility in profile
+  isAdmin?: boolean;            // true when the email is in the backend's ADMIN_EMAILS — unlocks /admin
+}
+
+// A favorited team, as returned by GET /api/users/favorites (Profile page "My Teams")
+export interface FavoriteTeam {
+  id: number;
+  name: string;
+  logoUrl: string | null;
+  leagueName: string | null;
+  country: string | null;
+}
+
+// A post waiting for moderation, as returned by GET /api/admin/reports
+export interface ReportedPost {
+  id: number;
+  title: string;
+  body: string;
+  postType: string;
+  authorName: string;
+  photoUrl: string | null;
+  createdAt: string;
+  hidden: boolean;              // true once it reached the report limit and left the public feed
+  team: { id: number; name: string; logoUrl: string | null };
+  reportCount: number;
+  reports: {
+    id: number;
+    reason: string;
+    details: string | null;
+    reporterName: string;
+    createdAt: string;
+  }[];
 }

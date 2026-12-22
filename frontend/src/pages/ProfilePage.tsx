@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
 import type { AuthUser } from '../types';
+import { MyTeamsSection } from '../components/MyTeamsSection';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // ProfilePage — shows the logged-in user's profile and allows editing.
 // Accessible via the "Profile Settings" dropdown item in the Navbar.
@@ -13,6 +15,7 @@ import type { AuthUser } from '../types';
 // same order — React does not allow hooks to be called after an early return.
 export const ProfilePage: React.FC = () => {
   const { user, isLoading } = useAuth();
+  useDocumentTitle('Profile');
 
   // Auth check still in progress (e.g. after a page refresh) — show a placeholder
   // instead of redirecting, otherwise logged-in users would be bounced to /login.
@@ -278,6 +281,23 @@ const ProfileForm: React.FC<{ user: AuthUser }> = ({ user }) => {
             </span>
           </div>
         </div>
+
+        {/* ── Moderation link — admins only (ADMIN_EMAILS in backend/.env) ── */}
+        {user.isAdmin && (
+          <Link
+            to="/admin"
+            className="flex items-center justify-between bg-white rounded-lg shadow-sm p-6 mb-6 hover:bg-gray-50 transition-colors"
+          >
+            <div>
+              <p className="text-sm font-medium text-gray-700">Moderation</p>
+              <p className="text-xs text-gray-500 mt-0.5">Review posts reported by fans</p>
+            </div>
+            <span className="text-gray-300" aria-hidden="true">→</span>
+          </Link>
+        )}
+
+        {/* ── Favorite teams ─────────────────────────────────────────── */}
+        <MyTeamsSection />
 
         {/* ── Profile edit form ──────────────────────────────────────── */}
         <div className="bg-white rounded-lg shadow-sm p-6 mb-6">

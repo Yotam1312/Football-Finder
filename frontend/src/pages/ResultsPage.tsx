@@ -6,6 +6,7 @@ import { MatchCard } from '../components/MatchCard';
 import { MultiGameResults } from '../components/MultiGameResults';
 import { SkeletonMatchCard } from '../components/SkeletonMatchCard';
 import type { Match } from '../types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // How many match cards to show per page (client-side pagination)
 const PAGE_SIZE = 10;
@@ -98,6 +99,7 @@ const SingleGameResults: React.FC = () => {
   };
 
   const { data, isLoading, isError } = useMatchSearch(city, from, to);
+  useDocumentTitle(city ? `Matches in ${city}` : 'Search Results');
 
   const matches = data?.matches ?? [];
 

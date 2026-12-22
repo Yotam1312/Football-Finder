@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // RegisterPage — lets new users create a Level 3 (full account) by providing
 // email, password, name, and optionally age and favorite club.
 // On success the server sets an httpOnly cookie. We then call refreshAuth()
 // so the Navbar reflects the logged-in state, and redirect to home.
 export const RegisterPage: React.FC = () => {
+  useDocumentTitle('Create Account');
   const { refreshAuth } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();

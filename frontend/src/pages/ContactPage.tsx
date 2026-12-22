@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // ContactPage — two-column layout with contact info on the left and a form on the right.
 // On successful form submission, the form is replaced with a success message.
 export const ContactPage: React.FC = () => {
+  useDocumentTitle('Contact');
   // Form state — plain useState following the project pattern (no react-hook-form)
   const [formName, setFormName] = useState('');
   const [formEmail, setFormEmail] = useState('');

@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // LoginPage — allows users to sign in with email + password or via Google OAuth.
 // On successful email login, updates the auth context and redirects to the home page.
 // On Google sign-in, triggers a full browser redirect to the backend OAuth endpoint.
 export const LoginPage: React.FC = () => {
+  useDocumentTitle('Log In');
   const { refreshAuth } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -98,6 +100,11 @@ export const LoginPage: React.FC = () => {
               className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
               placeholder="••••••••"
             />
+            <div className="text-right mt-1">
+              <Link to="/forgot-password" className="text-xs text-green-600 hover:underline">
+                Forgot password?
+              </Link>
+            </div>
           </div>
 
           {/* Inline error — shown on 401 response from email+password login */}

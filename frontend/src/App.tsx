@@ -3,6 +3,7 @@ import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
+import { ErrorBoundary } from './components/ErrorBoundary';
 // HomePage is the landing page, so it is loaded immediately with the main bundle.
 import { HomePage } from './pages/HomePage';
 
@@ -21,6 +22,9 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage').then(m => ({ defaul
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
 const StadiumGuidePage = lazy(() => import('./pages/StadiumGuidePage').then(m => ({ default: m.StadiumGuidePage })));
 const StadiumDetailPage = lazy(() => import('./pages/StadiumDetailPage').then(m => ({ default: m.StadiumDetailPage })));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage').then(m => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage').then(m => ({ default: m.ResetPasswordPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then(m => ({ default: m.AdminPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 // AnimatePresence enables smooth page transition animations.
@@ -30,6 +34,9 @@ export default function App() {
   return (
     <>
       <Navbar />
+      {/* ErrorBoundary shows a "Something went wrong" screen if a page crashes, instead of a
+          blank white page. resetKey clears the error when the user navigates elsewhere. */}
+      <ErrorBoundary resetKey={location.pathname}>
       {/* Suspense shows a blank page area while a lazy-loaded page's code downloads (usually a split second) */}
       <Suspense fallback={<div className="min-h-screen bg-gray-50" />}>
         <AnimatePresence mode="wait">
@@ -48,6 +55,10 @@ export default function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/welcome"  element={<WelcomePage />} />
             <Route path="/profile"  element={<ProfilePage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password"  element={<ResetPasswordPage />} />
+            {/* Moderation — only usable by admins (ADMIN_EMAILS in backend/.env) */}
+            <Route path="/admin"    element={<AdminPage />} />
             {/* Stadium Guide hub — sidebar + grid layout */}
             <Route path="/stadiums" element={<StadiumGuidePage />} />
             {/* Stadium detail — full transport guide */}
@@ -61,6 +72,7 @@ export default function App() {
           </Routes>
         </AnimatePresence>
       </Suspense>
+      </ErrorBoundary>
       {/* BottomNav is outside AnimatePresence so it does not animate on route changes */}
       <BottomNav />
     </>
