@@ -60,6 +60,7 @@ export const searchStadiums = async (req: Request, res: Response) => {
         id: stadium.id,
         name: stadium.name,
         city: stadium.city,
+        capacity: stadium.capacity,
         googleMapsUrl: stadium.googleMapsUrl,
         latitude: stadium.latitude,
         longitude: stadium.longitude,
@@ -133,7 +134,7 @@ export const getStadiumsByLeague = async (req: Request, res: Response) => {
     const [stadiums, teams] = await Promise.all([
       prisma.stadium.findMany({
         where: { id: { in: stadiumIds } },
-        select: { id: true, name: true, city: true },
+        select: { id: true, name: true, city: true, capacity: true },
         orderBy: { name: 'asc' },
       }),
       prisma.team.findMany({
@@ -149,6 +150,7 @@ export const getStadiumsByLeague = async (req: Request, res: Response) => {
       id: s.id,
       name: s.name,
       city: s.city,
+      capacity: s.capacity,
       team: teamMap.get(stadiumPrimaryTeam.get(s.id)!) ?? null,
     }));
 
@@ -156,6 +158,46 @@ export const getStadiumsByLeague = async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Error fetching stadiums by league:', error);
     res.status(500).json({ error: 'Failed to fetch stadiums' });
+  }
+};
+
+// How many stadiums the "Featured Stadiums" strip on the hub shows
+const FEATURED_STADIUM_COUNT = 6;
+
+// GET /api/stadiums/featured
+// Returns the largest stadiums in the DB (by capacity) for the "Featured Stadiums"
+// section at the top of the Stadium Guide hub. Stadiums without a capacity are skipped,
+// so this returns an empty list until capacities are seeded — the hub hides the section then.
+// The crest comes from the most recent home match, same approach as searchStadiums.
+export const getFeaturedStadiums = async (_req: Request, res: Response) => {
+  try {
+    const stadiums = await prisma.stadium.findMany({
+      where: { capacity: { not: null } },
+      include: {
+        matches: {
+          select: {
+            homeTeam: { select: { id: true, name: true, logoUrl: true } },
+          },
+          orderBy: { matchDate: 'desc' },
+          take: 1,
+        },
+      },
+      orderBy: { capacity: 'desc' },
+      take: FEATURED_STADIUM_COUNT,
+    });
+
+    const results = stadiums.map(stadium => ({
+      id: stadium.id,
+      name: stadium.name,
+      city: stadium.city,
+      capacity: stadium.capacity,
+      team: stadium.matches[0]?.homeTeam ?? null,
+    }));
+
+    res.json({ stadiums: results });
+  } catch (error) {
+    console.error('Error fetching featured stadiums:', error);
+    res.status(500).json({ error: 'Failed to fetch featured stadiums' });
   }
 };
 

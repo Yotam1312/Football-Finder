@@ -57,6 +57,8 @@ model Stadium {
   // Nearest major station — full address shown on the Stadium Detail page with a "Copy" button
   centralStation    String?  // e.g. "King's Cross St Pancras, Euston Road, London N1C 4AH"
 
+  capacity          Int?    // Seating capacity (Phase 27) — null until seeded; hub cards hide it when null
+
   // Stadium page tab content (Phase 26) — null until seeded; each tab shows an empty state when null
   matchdayGuide     Json?   // Arrival timeline + pro-tip cards (Matchday Guide tab)
   foodAndDrink      Json?   // Inside-stadium options + local recommendations (Food & Drink tab)

@@ -12,7 +12,8 @@
     "seed:demo-matches": "node prisma/seed-test-matches.js",
     "seed:fanbase": "ts-node --transpile-only prisma/seed.ts",
     "seed:stadium-transport": "ts-node --transpile-only prisma/seed-stadium-transport.ts",
-    "seed:stadium-guide": "ts-node --transpile-only prisma/seed-stadium-guide.ts"
+    "seed:stadium-guide": "ts-node --transpile-only prisma/seed-stadium-guide.ts",
+    "seed:stadium-capacity": "ts-node --transpile-only prisma/seed-stadium-capacity.ts"
   },
   "dependencies": {
     "@azure/storage-blob": "^12.31.0",
