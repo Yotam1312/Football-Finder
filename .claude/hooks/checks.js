@@ -2,16 +2,19 @@
 //
 // Runs only when source files have changed since the last passing check:
 //   backend:  npx tsc --noEmit
-//   frontend: npm run lint, npm run build
+//   frontend: npm run lint, npm run build, npm test
 // On failure it exits 2: Claude sees the errors and keeps working to fix them.
-// Jest is NOT run here (it takes ~35 s) — tests belong to the Verify step of the workflow.
+// The backend Jest suite is NOT run here (it takes ~35 s and needs the DB) — it belongs to the
+// Verify step of the workflow. The frontend tests (Vitest, a few seconds) do run here.
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { execSync } = require('child_process');
 
-const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+// Windows: use an upper-case drive letter ("a:\..." → "A:\..."). Vitest started from a
+// lower-case drive path loads two copies of itself and fails with "failed to find the runner".
+const projectDir = (process.env.CLAUDE_PROJECT_DIR || process.cwd()).replace(/^[a-z]:/, (d) => d.toUpperCase());
 const STAMP_FILE = path.join(projectDir, '.claude', 'hooks', '.last-check');
 const WATCHED = ['backend/src', 'backend/prisma', 'frontend/src'];
 
@@ -61,6 +64,7 @@ process.stdin.on('end', () => {
     { name: 'backend type-check (npx tsc --noEmit)', cmd: 'npx tsc --noEmit', cwd: path.join(projectDir, 'backend') },
     { name: 'frontend lint (npm run lint)', cmd: 'npm run lint', cwd: path.join(projectDir, 'frontend') },
     { name: 'frontend build (npm run build)', cmd: 'npm run build', cwd: path.join(projectDir, 'frontend') },
+    { name: 'frontend tests (npm test)', cmd: 'npm test', cwd: path.join(projectDir, 'frontend') },
   ];
 
   const failures = [];
