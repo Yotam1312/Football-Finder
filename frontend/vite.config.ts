@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -18,5 +18,14 @@ export default defineConfig({
       // Locally saved photo uploads are served by the backend too
       '/uploads': 'http://localhost:3001',
     },
+  },
+  // Vitest (npm test) — runs component tests in a fake browser (jsdom).
+  // Test files live next to the code they test: Foo.tsx → Foo.test.tsx
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+    // The first (cold) run can take ~3 s per test on a busy machine; the default limit is 5 s
+    testTimeout: 10000,
   },
 });

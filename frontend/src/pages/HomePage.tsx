@@ -267,8 +267,9 @@ export const HomePage: React.FC = () => {
             ) : (
               <>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                  <label htmlFor="search-city" className="block text-sm font-medium text-gray-700 mb-1">City</label>
                   <input
+                    id="search-city"
                     type="text"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
@@ -305,8 +306,9 @@ export const HomePage: React.FC = () => {
                     preflight reset for date inputs, causing them to overflow their container */}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <div className="flex-1 min-w-0">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">From</label>
+                    <label htmlFor="search-from" className="block text-sm font-medium text-gray-700 mb-1">From</label>
                     <input
+                      id="search-from"
                       type="date"
                       value={from}
                       onChange={(e) => setFrom(e.target.value)}
@@ -316,8 +318,9 @@ export const HomePage: React.FC = () => {
                     />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">To</label>
+                    <label htmlFor="search-to" className="block text-sm font-medium text-gray-700 mb-1">To</label>
                     <input
+                      id="search-to"
                       type="date"
                       value={to}
                       onChange={(e) => setTo(e.target.value)}

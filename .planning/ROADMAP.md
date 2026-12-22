@@ -7,7 +7,8 @@
 - [x] **v2.1 — Transport & Polish** — Admin auth, match detail polish, transport guide redesign, stadium transport component, community transport tips (5 phases, 7 plans, 10/10 requirements) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.1-ROADMAP.md)
 - [x] **v2.2 — Stadium Guide** — Stadium directory hub, individual stadium pages with Leaflet map + full transport guide, canonical page structure (5 phases, 9 plans, 21/21 requirements) — *Shipped 2026-03-27* — [Archive](.planning/milestones/v2.2-ROADMAP.md)
 - [x] **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases, 14 plans, 35/35 requirements) — *Completed 2026-12-22* — [Archive](.planning/milestones/v2.3-ROADMAP.md)
-- [x] **v2.4 — Community Safety & Account Polish** — Post reporting + moderation, forgot password, My Teams, error screen, page titles (1 phase, 2 plans, 10/10 requirements) — *Completed 2026-12-22 (PR #3)*
+- [x] **v2.4 — Community Safety & Account Polish** — Post reporting + moderation, forgot password, My Teams, error screen, page titles (1 phase, 2 plans, 10/10 requirements) — *Completed 2026-12-22 (PR #3)* — [Archive](.planning/milestones/v2.4-ROADMAP.md)
+- [ ] **v2.5 — Launch Readiness** — Frontend tests, account & moderation hardening, Privacy + Terms (3 phases, 10 requirements) — *In progress (Phase 30 complete)*
 
 ---
 
@@ -60,35 +61,64 @@ See: [.planning/milestones/v2.3-ROADMAP.md](.planning/milestones/v2.3-ROADMAP.md
 
 ---
 
-### ✅ v2.4 — Community Safety & Account Polish (Phase 29) — COMPLETE (2026-12-22, PR #3)
+<details>
+<summary>v2.4 — Community Safety & Account Polish (Phase 29) — COMPLETE 2026-12-22</summary>
 
-**Milestone Goal:** Make the community safe to open up (fans can report bad posts, admins can review them) and close the account and UX gaps found in the 2026-12-22 project review: forgot password, saved teams on the profile, a crash screen, and per-page browser titles.
+Phase 29 added post reporting with 3-report auto-hide and an `ADMIN_EMAILS`-guarded `/admin` moderation queue, forgot/reset password with hashed single-use tokens, a My Teams card on the profile, an app-wide error screen and per-page browser titles. It also introduced the step-by-step workflow (CLAUDE.md + hooks). 10/10 requirements shipped (PR #3).
 
-> Phase 29 was built on 2026-12-22 before the step-by-step workflow existed (see CLAUDE.md → Workflow). Its CONTEXT and PLAN files were written afterwards to record what was built; verification, review and commit still run through the normal steps.
+See: [.planning/milestones/v2.4-ROADMAP.md](.planning/milestones/v2.4-ROADMAP.md)
+
+</details>
+
+---
+
+### 🚧 v2.5 — Launch Readiness (Phases 30-32) — IN PROGRESS
+
+**Milestone Goal:** Get the site ready to go public once it is deployed: automated frontend tests as a safety net, the account and moderation gaps left from Phase 29 closed, and Privacy + Terms pages in place.
 
 ## Phases
 
-- [x] **Phase 29: Community Safety & Account Polish** - Post reporting + admin moderation, forgot/reset password, My Teams on profile, error boundary, page titles
+- [x] **Phase 30: Frontend Tests** - Vitest + React Testing Library set up; tests for search, login, report and password-reset flows
+- [ ] **Phase 31: Account & Moderation Hardening** - Case-insensitive emails, sign out other sessions on password reset/change, permanent admin Keep, accessible report modal
+- [ ] **Phase 32: Privacy & Terms** - /privacy and /terms pages, footer links, agreement line on sign-up
 
 ## Phase Details
 
-### Phase 29: Community Safety & Account Polish
-**Goal**: Fans can report posts and admins can moderate them; email+password users can reset a forgotten password; the profile lists saved teams; a crash shows a friendly screen; every page has its own browser title
-**Depends on**: Phase 28
-**Requirements**: MOD-01, MOD-02, MOD-03, MOD-04, AUTH-01, AUTH-02, AUTH-03, PROF-01, UX-01, UX-02
+### Phase 30: Frontend Tests
+**Goal**: The frontend has an automated test suite, so later changes can be built test-first and regressions are caught before the browser checklist
+**Depends on**: Phase 29
+**Requirements**: TEST-01, TEST-02, TEST-03
 **Success Criteria** (what must be TRUE):
-  1. A signed-in user who is not the author sees "Report" on every post, picks a reason, and the report is saved once per user; guests are asked to log in
-  2. A post reported by 3 different users disappears from all public feeds without any admin action
-  3. A user whose email is in `ADMIN_EMAILS` sees a Moderation link on the profile; `/admin` lists reported posts (most reported first, with reasons) and can Keep (clears reports, post visible again) or Remove (deletes it); everyone else gets 403 from the API
-  4. "Forgot password?" on the login page emails a link that works once, expires after 1 hour, sets the new password and signs the user in; the form never reveals whether an email is registered
-  5. The profile page has a "My Teams" card listing favorited teams with crest and league, each linking to its FanBase page
-  6. A render crash in any page shows "Something went wrong" with Reload / Go Home instead of a blank page; navigating away clears it
-  7. Every page sets a specific browser tab title (e.g. "Arsenal vs Chelsea | Football Finder")
+  1. `npm test` in `frontend/` runs Vitest with React Testing Library in a jsdom browser environment, with no real network calls
+  2. Tests cover the home search form (fills city + dates, goes to results), login (success and error message), reporting a post (guest tip, modal, submit, "Reported — thanks") and forgot/reset password (generic message, mismatched passwords, success, invalid link)
+  3. ErrorBoundary and useDocumentTitle have their own tests
+  4. The workflow checks (CLAUDE.md, Stop hook) include the frontend tests
 **Plans**: 2 plans
 
 Plans:
-- [x] 29-01: Backend — PostReport + PasswordResetToken tables, report endpoint, admin moderation endpoints, forgot/reset endpoints, favorites with team details, tests
-- [x] 29-02: Frontend — Report button + modal, /admin page, forgot/reset pages, My Teams card, ErrorBoundary, useDocumentTitle on every page
+- [x] 30-01: Test setup — Vitest + RTL + jsdom, setup.ts, mockFetch, renderWithProviders, useDocumentTitle + ErrorBoundary tests, Stop hook runs npm test
+- [x] 30-02: Flow tests — HomePage search (+ label ids), Login, report a post, forgot/reset password
+
+### Phase 31: Account & Moderation Hardening
+**Goal**: Close the account and moderation gaps recorded as known limitations in Phase 29
+**Depends on**: Phase 30
+**Requirements**: ACC-01, ACC-02, MOD-05, UX-03
+**Success Criteria** (what must be TRUE):
+  1. `Fan@Example.com` and `fan@example.com` are the same account for register, login, forgot password and Google sign-in; existing emails are stored lower-case
+  2. After a password reset or password change, every other signed-in browser of that user is signed out on its next request; the browser that made the change stays signed in
+  3. After an admin presses Keep, the post stays visible; the reports already made no longer count, and it is hidden again only by 3 new reports
+  4. The report window closes with Escape, puts focus inside itself when it opens, and returns focus to the Report button when it closes
+**Plans**: TBD
+
+### Phase 32: Privacy & Terms
+**Goal**: Visitors can read how their data is used and the community rules before signing up
+**Depends on**: Phase 31
+**Requirements**: LEGAL-01, LEGAL-02, LEGAL-03
+**Success Criteria** (what must be TRUE):
+  1. `/privacy` explains what is stored (account, posts, photos, favorites, the sign-in cookie), why, and how to delete it
+  2. `/terms` sets out the community rules (matching the report reasons), how moderation works, and that match data may be wrong
+  3. Both pages are linked from the footer on every page, and sign-up (email and Google) says "By creating an account you agree to the Terms and Privacy Policy" with links
+**Plans**: TBD
 
 ## Progress
 
@@ -104,3 +134,6 @@ Plans:
 | 27. Stadium Guide Hub Redesign | v2.3 | 2/2 | Complete | 2026-12-22 |
 | 28. FanBase Team Page Redesign | v2.3 | 3/3 | Complete | 2026-12-22 |
 | 29. Community Safety & Account Polish | v2.4 | 2/2 | Complete | 2026-12-22 |
+| 30. Frontend Tests | v2.5 | 2/2 | Complete | 2026-12-22 |
+| 31. Account & Moderation Hardening | v2.5 | 0/? | Not started | - |
+| 32. Privacy & Terms | v2.5 | 0/? | Not started | - |
