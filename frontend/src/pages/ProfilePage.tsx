@@ -1,21 +1,48 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
+import type { AuthUser } from '../types';
 
 // ProfilePage — shows the logged-in user's profile and allows editing.
 // Accessible via the "Profile Settings" dropdown item in the Navbar.
-// All fields are editable for both Google and email+password users.
-// Password change section is shown only for email+password users.
+//
+// This component is only a guard: it waits for the auth check to finish, then either
+// redirects guests to /login or renders <ProfileForm> for the logged-in user.
+// The form lives in its own component so all of its useState hooks always run in the
+// same order — React does not allow hooks to be called after an early return.
 export const ProfilePage: React.FC = () => {
-  const { user, logout, refreshAuth } = useAuth();
+  const { user, isLoading } = useAuth();
 
-  // Redirect to login if somehow accessed while not authenticated.
+  // Auth check still in progress (e.g. after a page refresh) — show a placeholder
+  // instead of redirecting, otherwise logged-in users would be bounced to /login.
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-50 pb-20 md:pb-0">
+        <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
+          {[...Array(3)].map((_, i) => (
+            <div key={i} className="bg-white rounded-lg shadow-sm h-32 animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to login if accessed while not authenticated.
   // Using <Navigate> (not navigate()) so React Router handles this as a render-time
   // redirect — avoids conflicting navigations when user state clears after delete.
   if (!user) {
     return <Navigate to="/login" replace />;
   }
+
+  return <ProfileForm user={user} />;
+};
+
+// ProfileForm — the actual profile settings UI for a logged-in user.
+// All fields are editable for both Google and email+password users.
+// Password change section is shown only for email+password users.
+const ProfileForm: React.FC<{ user: AuthUser }> = ({ user }) => {
+  const { logout, refreshAuth } = useAuth();
 
   // ── Profile edit form state ─────────────────────────────────────────
   const [name, setName] = useState(user.name);
@@ -109,7 +136,7 @@ export const ProfilePage: React.FC = () => {
       });
 
       if (res.ok) {
-        // Logout clears user state → the <Navigate> guard above fires → redirects to /login.
+        // Logout clears user state → the <Navigate> guard in ProfilePage fires → redirects to /login.
         // No explicit navigate() call needed — calling it alongside logout() caused a double
         // navigation that broke AnimatePresence and produced a blank /login page.
         await logout();

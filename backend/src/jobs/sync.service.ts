@@ -23,13 +23,22 @@ const TRACKED_LEAGUES = [
   { id: 62,  name: 'Ligue 2',         country: 'France',   timezone: 'Europe/Paris' },
 ];
 
+// Which API-Football plan we are on — set API_FOOTBALL_PLAN=paid in .env after upgrading.
+// Defaults to 'free' so nothing changes until the paid plan is actually active.
+const IS_PAID_PLAN = process.env.API_FOOTBALL_PLAN === 'paid';
+
+// The free API-Football plan only grants access to seasons 2022–2024.
+const FREE_PLAN_MAX_SEASON = 2024;
+
+// How far ahead to fetch fixtures on the paid plan (keeps API responses small)
+const FIXTURE_WINDOW_MONTHS = 3;
+
 // Season arithmetic — API-Football uses the year the season started.
 // Seasons that start mid-year (e.g. August 2025) are referred to as "2025".
 // So in March 2026 we are in the 2025/26 season → season = 2025.
 //
-// NOTE: The free API-Football plan only grants access to seasons 2022–2024.
-// Until a paid plan is active, this function caps at 2024. Remove the cap
-// once you upgrade to a paid plan and the 2025 season becomes accessible.
+// NOTE: On the free plan the season is capped at 2024, which means all synced
+// fixtures are in the past. Set API_FOOTBALL_PLAN=paid to sync the real current season.
 function getCurrentSeason(): number {
   const now = new Date();
   const year = now.getFullYear();
@@ -39,8 +48,13 @@ function getCurrentSeason(): number {
   // If it's before June, the current season started last year
   const season = month >= 6 ? year : year - 1;
 
-  // Free plan cap — remove this line when upgrading to a paid API plan
-  return Math.min(season, 2024);
+  // Free plan cap — the paid plan can access the current season
+  return IS_PAID_PLAN ? season : Math.min(season, FREE_PLAN_MAX_SEASON);
+}
+
+// Formats a Date as 'YYYY-MM-DD' — the date format API-Football expects
+function toApiDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }
 
 // Remove diacritics (accented characters) from city names so they can be searched
@@ -56,19 +70,29 @@ function normalizeCity(city: string): string {
 // Fetch fixtures for a single league from API-Football
 // Returns the raw response array or throws on network/API error
 //
-// NOTE: When on a paid plan with current season access, restore the date filter
-// (from: today, to: today + 3 months) to limit API response size.
-// With the free plan and season 2024, we fetch all season fixtures (no date filter)
+// Paid plan: only fetch fixtures from today to FIXTURE_WINDOW_MONTHS ahead,
+// to limit the API response size.
+// Free plan: fetch all fixtures of the (capped) season with no date filter,
 // since the 2024/25 season is fully in the past and date filtering would return nothing.
 async function fetchLeagueFixtures(leagueId: number, season: number): Promise<any[]> {
+  const params: Record<string, string | number> = {
+    league: leagueId,
+    season: season,
+  };
+
+  if (IS_PAID_PLAN) {
+    const today = new Date();
+    const windowEnd = new Date();
+    windowEnd.setMonth(windowEnd.getMonth() + FIXTURE_WINDOW_MONTHS);
+    params.from = toApiDate(today);
+    params.to = toApiDate(windowEnd);
+  }
+
   const response = await axios.get('https://v3.football.api-sports.io/fixtures', {
     headers: {
       'x-apisports-key': process.env.API_FOOTBALL_KEY!,
     },
-    params: {
-      league: leagueId,
-      season: season,
-    },
+    params,
   });
 
   // API returns errors inside the response body, not as HTTP error codes
@@ -174,10 +198,10 @@ async function upsertFixture(fixture: any, leagueRecord: any, countryTimezone: s
 
 // Fetches league standings from API-Football and upserts into TeamStanding.
 // Called once per league per night — 10 leagues = 10 API calls.
-// Uses the same season cap as fixture sync (2024 on free plan).
+// Uses the same season as fixture sync (capped at 2024 on the free plan).
 // Each standing entry is upserted by the unique key [teamId, leagueId, season].
 async function syncStandings(): Promise<void> {
-  const season = getCurrentSeason(); // already capped at 2024 for free plan
+  const season = getCurrentSeason(); // capped at 2024 on the free plan
 
   for (const league of TRACKED_LEAGUES) {
     try {
@@ -263,7 +287,7 @@ export async function runFixtureSync(): Promise<void> {
   console.log(`[Sync] Starting fixture sync at ${new Date().toISOString()}`);
 
   const season = getCurrentSeason();
-  console.log(`[Sync] Syncing season ${season}`);
+  console.log(`[Sync] Syncing season ${season} (${IS_PAID_PLAN ? 'paid' : 'free'} API plan)`);
 
   let totalFixtures = 0;
   let failedLeagues = 0;

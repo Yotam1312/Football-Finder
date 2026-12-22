@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 // WelcomePage — shown once to new users after their first Google sign-in.
 // The backend redirects here (instead of /) when isNewUser === true in the OAuth callback.

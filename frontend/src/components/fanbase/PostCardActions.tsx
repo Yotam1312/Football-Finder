@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Post } from '../../types';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import { useUpvote } from '../../hooks/useUpvote';
 import { formatRelativeTime } from '../../utils/formatDate';
 

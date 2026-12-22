@@ -1,12 +1,14 @@
 import express from 'express';
 import { sendContactEmail } from '../services/email.service';
+import { strictLimiter } from '../middleware/rateLimit.middleware';
 
 const router = express.Router();
 
 // POST /api/contact
 // Receives a contact form submission and emails it to the site owner.
 // No authentication required — this is a public form.
-router.post('/', async (req, res) => {
+// strictLimiter: max 20 messages per 15 minutes per IP, to limit spam.
+router.post('/', strictLimiter, async (req, res) => {
   try {
     const { name, email, subject, message } = req.body;
 

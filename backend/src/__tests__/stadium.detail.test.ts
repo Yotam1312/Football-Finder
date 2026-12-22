@@ -3,6 +3,7 @@
 // No auth required — this is a public read-only endpoint.
 import request from 'supertest';
 import app from '../app';
+import prisma from '../config/database';
 
 describe('GET /api/stadiums/:id', () => {
   it('returns 400 for a non-numeric id', async () => {
@@ -44,5 +45,31 @@ describe('GET /api/stadiums/:id', () => {
     const res = await request(app).get('/api/stadiums/1');
     expect(res.status).not.toBe(401);
     expect(res.status).not.toBe(403);
+  });
+
+  // Phase 26 — tab content fields. Creates its own stadium so it runs even on an empty database.
+  it('returns matchdayGuide, foodAndDrink, and stadiumRules (null when not seeded)', async () => {
+    const matchdayGuide = {
+      timeline: [{ time: '-2h', title: 'Gates open', description: 'Arrive early.' }],
+      proTips: [{ title: 'Cashless', description: 'Bring a card.' }],
+    };
+    const withContent = await prisma.stadium.create({
+      data: {
+        name: 'Phase 26 Test Ground', city: 'Testville', cityNormalized: 'testville', timezone: 'UTC',
+        matchdayGuide,
+      },
+    });
+
+    try {
+      const res = await request(app).get(`/api/stadiums/${withContent.id}`);
+      expect(res.status).toBe(200);
+      // Seeded field comes back as the same JSON object
+      expect(res.body.stadium.matchdayGuide).toEqual(matchdayGuide);
+      // Unseeded fields are present but null, so the page can show its empty state
+      expect(res.body.stadium).toHaveProperty('foodAndDrink', null);
+      expect(res.body.stadium).toHaveProperty('stadiumRules', null);
+    } finally {
+      await prisma.stadium.delete({ where: { id: withContent.id } });
+    }
   });
 });

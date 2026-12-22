@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Users, User, MapPin, Phone } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 // Pages where the bottom nav should not appear.
 // Auth and onboarding pages have their own full-screen layouts.

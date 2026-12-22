@@ -49,7 +49,7 @@ export const StadiumFilterSidebar: React.FC<StadiumFilterSidebarProps> = ({
                 className={`
                   w-full text-left px-4 py-2.5 text-sm transition-colors
                   ${selectedCountry === country
-                    ? 'bg-slate-800 text-white font-medium'
+                    ? 'bg-green-700 text-white font-medium'
                     : 'text-gray-700 hover:bg-gray-50'
                   }
                 `}
@@ -83,7 +83,7 @@ export const StadiumFilterSidebar: React.FC<StadiumFilterSidebarProps> = ({
                       className={`
                         w-full text-left px-4 py-2.5 flex items-center gap-2.5 text-sm transition-colors
                         ${selectedLeagueId === league.id
-                          ? 'bg-slate-800 text-white font-medium'
+                          ? 'bg-green-700 text-white font-medium'
                           : 'text-gray-700 hover:bg-gray-50'
                         }
                       `}

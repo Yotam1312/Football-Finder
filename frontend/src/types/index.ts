@@ -63,6 +63,24 @@ export interface MatchDetail extends Match {
 }
 
 // ─────────────────────────────────────────────
+// MULTI-GAME SEARCH TYPES (Phase 25)
+// ─────────────────────────────────────────────
+
+// One stop on a multi-city trip: a city and the dates the user is there.
+// Dates are YYYY-MM-DD strings, same as the single-city search.
+export interface TripLeg {
+  city: string;
+  from: string;
+  to: string;
+}
+
+// One result group returned by GET /api/matches/multi-search — a leg plus its matches
+export interface TripLegResult extends TripLeg {
+  matches: Match[];
+  total: number;
+}
+
+// ─────────────────────────────────────────────
 // FANBASE TYPES (Phase 3)
 // ─────────────────────────────────────────────
 
@@ -84,10 +102,12 @@ export interface TeamSearchResult {
 }
 
 // Shape returned by GET /api/stadiums?leagueId=X — used by the Stadium Guide browse grid.
+// GET /api/stadiums/featured (Phase 27) returns the same shape, largest stadiums first.
 export interface StadiumBrowseResult {
   id: number;
   name: string;
   city: string;
+  capacity: number | null; // Phase 27 — null until seeded
   team: { id: number; name: string; logoUrl: string | null } | null;
 }
 
@@ -97,6 +117,7 @@ export interface StadiumSearchResult {
   id: number;
   name: string;
   city: string;
+  capacity: number | null;
   googleMapsUrl: string | null;
   latitude: number | null;
   longitude: number | null;
@@ -137,6 +158,36 @@ export interface PaymentDetails {
   tips: string | null;
 }
 
+// ── Stadium page tab content (Phase 26) ──────────────────────────────
+// Stored as JSON columns on the Stadium table and seeded per stadium.
+// Every field is optional in practice — the tabs only render the parts that exist.
+
+// Matchday Guide tab — arrival timeline and two pro-tip cards
+export interface MatchdayGuide {
+  // Ordered steps relative to kick-off, e.g. { time: '-3h', title: 'Pre-match pubs', description: '...' }
+  timeline: { time: string; title: string; description: string }[];
+  // Short highlighted tips, e.g. { title: 'Download the App', description: 'Tickets are digital only.' }
+  proTips: { title: string; description: string }[];
+}
+
+// Food categories control which icon is shown next to an inside-stadium option
+export type FoodCategory = 'food' | 'drinks' | 'snacks' | 'vegetarian' | 'coffee';
+
+// Food & Drink tab — what you can get inside, and recommended places nearby
+export interface FoodAndDrink {
+  insideStadium: { category: FoodCategory; name: string; description?: string; price?: string }[];
+  // e.g. { name: 'The Tollington Arms', type: 'Pub', description: 'Home fans', distance: '5 min walk' }
+  nearby: { name: string; type: string; description?: string; distance?: string }[];
+}
+
+// Stadium Rules tab — bag policy checklist, prohibited items, important policies
+export interface StadiumRules {
+  // Each entry is shown with a green ✓ (allowed) or red ✗ (not allowed)
+  bagPolicy: { item: string; allowed: boolean }[];
+  prohibitedItems: string[];
+  importantPolicies: string[];
+}
+
 // Full stadium detail shape — returned by GET /api/stadiums/:id (Phase 21).
 // Extends the base transport fields with the new guide sections and community posts.
 export interface StadiumDetail {
@@ -148,6 +199,7 @@ export interface StadiumDetail {
   googleMapsUrl: string | null;
   latitude: number | null;
   longitude: number | null;
+  capacity: number | null; // Seating capacity (Phase 27)
   // Transport (Phase 15)
   nearbyMetros: string[];
   nearbyTrains: string[];
@@ -171,6 +223,10 @@ export interface StadiumDetail {
   paymentDetails: PaymentDetails | null;
   // Nearest major station address — shown with a "Copy" button on the detail page
   centralStation: string | null;
+  // Stadium page tab content (Phase 26) — null until seeded
+  matchdayGuide: MatchdayGuide | null;
+  foodAndDrink: FoodAndDrink | null;
+  stadiumRules: StadiumRules | null;
   // Community data derived from match history
   primaryTeam: { id: number; name: string; logoUrl: string | null } | null;
   gettingTherePosts: Post[];

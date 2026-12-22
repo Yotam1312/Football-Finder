@@ -1,16 +1,19 @@
 import express from 'express';
 import * as authController from '../controllers/auth.controller';
+import { strictLimiter } from '../middleware/rateLimit.middleware';
 
 const router = express.Router();
 
 // POST /api/auth/register
 // Create a new full account. No email verification step — account is active immediately.
 // Requires: email, password (min 8 chars), name. Optional: age, favoriteClubId.
-router.post('/register', authController.register);
+// strictLimiter: max 20 attempts per 15 minutes per IP.
+router.post('/register', strictLimiter, authController.register);
 
 // POST /api/auth/login
 // Full account login: email + password. Returns a Level 3 JWT cookie.
-router.post('/login', authController.login);
+// strictLimiter: max 20 attempts per 15 minutes per IP — slows down password guessing.
+router.post('/login', strictLimiter, authController.login);
 
 // POST /api/auth/logout
 // Clears the JWT cookie, ending the session.

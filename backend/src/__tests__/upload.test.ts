@@ -38,8 +38,11 @@ jest.mock('../config/database', () => ({
 }));
 
 import request from 'supertest';
+import fs from 'fs';
+import path from 'path';
 import jwt from 'jsonwebtoken';
 import app from '../app';
+import { LOCAL_UPLOAD_DIR } from '../controllers/upload.controller';
 import prisma from '../config/database';
 
 const mockPrisma = prisma as jest.Mocked<typeof prisma>;
@@ -126,5 +129,38 @@ describe('POST /api/upload', () => {
     expect(res.body).toHaveProperty('url');
     expect(typeof res.body.url).toBe('string');
     expect(res.body.url).toContain('teststorage.blob.core.windows.net');
+  });
+
+  it('saves to local disk and serves the file when Azure is not configured', async () => {
+    const cookie = makeAuthCookie(1, 3);
+
+    // Temporarily remove the Azure connection string to trigger the local-disk fallback
+    const savedConnectionString = process.env.AZURE_STORAGE_CONNECTION_STRING;
+    delete process.env.AZURE_STORAGE_CONNECTION_STRING;
+
+    try {
+      const res = await request(app)
+        .post('/api/upload')
+        .set('Cookie', cookie)
+        .attach('photo', Buffer.from('fake-image-data'), {
+          filename: 'test.png',
+          contentType: 'image/png',
+        });
+
+      expect(res.status).toBe(200);
+      // Relative URL like /uploads/posts/<uuid>.png
+      expect(res.body.url).toMatch(/^\/uploads\/posts\/.+\.png$/);
+      // Azure must not be called in local mode
+      expect(mockUploadData).not.toHaveBeenCalled();
+
+      // The saved file should be served back by the /uploads static route
+      const fileRes = await request(app).get(res.body.url);
+      expect(fileRes.status).toBe(200);
+
+      // Clean up the file this test created
+      fs.unlinkSync(path.join(LOCAL_UPLOAD_DIR, res.body.url.replace('/uploads/', '')));
+    } finally {
+      process.env.AZURE_STORAGE_CONNECTION_STRING = savedConnectionString;
+    }
   });
 });

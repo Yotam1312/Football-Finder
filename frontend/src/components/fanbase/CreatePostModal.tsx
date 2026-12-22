@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 import type { Post, PostType } from '../../types/index';
 
 // Shape of an upcoming match returned by the backend
@@ -140,10 +140,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
   // ── Photo upload state (Seat Tip only) ──
   // photoPreviewUrl: local object URL shown immediately after file selection (synchronous)
-  // photoUploadedUrl: Azure Blob URL returned after the background upload completes
-  // _photoFile is stored but not read directly — setPhotoFile is used to track file state
-  // and to clear it on cancel/submit. Prefixed with _ to suppress unused-variable warning.
-  const [_photoFile, setPhotoFile] = useState<File | null>(null);
+  // photoUploadedUrl: image URL returned by POST /api/upload after the background upload completes
   const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(editPost?.photoUrl ?? null);
   const [photoUploadedUrl, setPhotoUploadedUrl] = useState<string | null>(editPost?.photoUrl ?? null);
   const [photoUploading, setPhotoUploading] = useState(false);
@@ -205,7 +202,6 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     }
 
     // Show preview immediately from the local File object — no network wait needed
-    setPhotoFile(file);
     setPhotoPreviewUrl(URL.createObjectURL(file));
     setPhotoError(null);
     setPhotoUploadedUrl(null);
@@ -229,12 +225,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       } else {
         setPhotoError('Photo upload failed. You can still post without a photo.');
         setPhotoPreviewUrl(null);
-        setPhotoFile(null);
       }
     } catch {
       setPhotoError('Photo upload failed. You can still post without a photo.');
       setPhotoPreviewUrl(null);
-      setPhotoFile(null);
     } finally {
       setPhotoUploading(false);
     }
@@ -245,7 +239,6 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     if (photoPreviewUrl && !photoPreviewUrl.startsWith('http')) {
       URL.revokeObjectURL(photoPreviewUrl);
     }
-    setPhotoFile(null);
     setPhotoPreviewUrl(null);
     setPhotoUploadedUrl(null);
     setPhotoError(null);

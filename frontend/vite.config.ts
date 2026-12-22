@@ -15,6 +15,8 @@ export default defineConfig({
     // instead of port 3000 (backend), causing CORS errors.
     proxy: {
       '/api': 'http://localhost:3001',
+      // Locally saved photo uploads are served by the backend too
+      '/uploads': 'http://localhost:3001',
     },
   },
 });

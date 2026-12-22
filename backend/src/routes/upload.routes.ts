@@ -4,7 +4,7 @@ import { upload, uploadPhoto } from '../controllers/upload.controller';
 
 const router = express.Router();
 
-// POST / — upload a photo to Azure Blob Storage (requires full account, Level 3)
+// POST / — upload a photo to Azure Blob Storage or the local disk (requires full account, Level 3)
 // We wrap multer's single-file parser in a custom callback instead of using it directly
 // as middleware. This lets us intercept multer errors (file too large, wrong type) and
 // return a clean 400 JSON response instead of Express's default HTML error page.

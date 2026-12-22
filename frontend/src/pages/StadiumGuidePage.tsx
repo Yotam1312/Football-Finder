@@ -7,8 +7,9 @@ import { useStadiumsByLeague } from '../hooks/useStadiumsByLeague';
 import { StadiumHubHero } from '../components/stadiums/StadiumHubHero';
 import { StadiumFilterSidebar } from '../components/stadiums/StadiumFilterSidebar';
 import { StadiumCard } from '../components/stadiums/StadiumCard';
+import { FeaturedStadiums } from '../components/stadiums/FeaturedStadiums';
 
-// Stadium Guide hub — sidebar + grid layout.
+// Stadium Guide hub — Featured Stadiums on top, then a sidebar + grid layout.
 // Users pick a country and league in the left sidebar; the right side shows
 // all stadiums for that league as clickable cards.
 // This is different from FanBase: browse state is local (not URL-based),
@@ -58,10 +59,16 @@ export const StadiumGuidePage: React.FC = () => {
       transition={{ duration: 0.2, ease: 'easeInOut' }}
       className="min-h-screen bg-gray-100 pb-20 md:pb-0"
     >
-      {/* Dark slate hero with search bar */}
+      {/* Green hero with search bar */}
       <StadiumHubHero />
 
       <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* Largest stadiums — hidden until capacities are seeded */}
+        <FeaturedStadiums />
+
+        {/* Full directory, filtered by country and league */}
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Browse by League</h2>
+
         {/* Mobile: filter toggle button */}
         <div className="md:hidden mb-4">
           <button
