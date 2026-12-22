@@ -22,6 +22,9 @@ Beyond discovery, each team has a **FanBase** — a community space where fans s
 - Community posts organized by type: Seat Tips (with photos), Pubs & Food, Local Crowd, I'm Going, Getting There
 - Stadium Guide — searchable stadium directory with an interactive map and a full transport guide per stadium
 - Accounts with Google sign-in or email + password — post, upvote, edit, and save favorite teams
+- Forgot-password flow — single-use reset link by email, valid for 1 hour
+- My Teams on the Profile page — every team you saved with ♥, one tap from its FanBase
+- Post reporting and moderation — fans report bad posts; a post is hidden after 3 reports and admins review the queue at `/admin`
 - No account needed to browse — fully public
 
 ---
@@ -85,6 +88,11 @@ Open **http://localhost:5173** and search for `london`, `manchester`, `liverpool
 | `npm run seed:stadium-capacity` | Seating capacities for well-known stadiums (powers Featured Stadiums on the hub) | Stadiums in the DB |
 
 On the free API-Football plan the sync is capped at season 2024 (all past matches) — use the demo matches to see upcoming games. Run `node prisma/seed-test-matches.js --clean` and then seed again to move the demo dates forward.
+
+### Admin & email (local)
+
+- **Moderation:** put your account's email — written exactly as you registered it — in `ADMIN_EMAILS` in `backend/.env` (comma-separated for several), restart the backend, sign in, and open **Profile → Moderation** (or go to `/admin`).
+- **Password reset emails:** with `SMTP_USER` empty, no real email is sent. The backend console prints a `Password reset email preview:` link — open it to see the email and click the reset link.
 
 ### Tests
 

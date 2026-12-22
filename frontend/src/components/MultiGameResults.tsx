@@ -4,6 +4,7 @@ import { useMultiMatchSearch } from '../hooks/useMultiMatchSearch';
 import { MatchCard } from './MatchCard';
 import { SkeletonMatchCard } from './SkeletonMatchCard';
 import type { TripLeg } from '../types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Stagger container — children animate in 80ms apart (same as the single results list)
 const containerVariants = {
@@ -32,6 +33,7 @@ export const MultiGameResults: React.FC = () => {
   const { data, isLoading, isError } = useMultiMatchSearch(legs);
 
   const cityCount = legs.length;
+  useDocumentTitle(cities.length ? `Trip: ${cities.join(' → ')}` : 'Trip Search');
 
   return (
     <motion.div

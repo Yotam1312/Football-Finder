@@ -41,19 +41,42 @@ export const toggleFavorite = async (req: Request, res: Response) => {
 };
 
 // GET /api/users/favorites
-// Returns the list of team IDs the authenticated user has favorited.
-// The frontend uses this on page load to set the initial state of heart icons.
+// Returns the teams the authenticated user has favorited, in two shapes:
+//   favoriteTeamIds — just the IDs (the FanBase heart icon uses this)
+//   teams           — id, name, logo, league (the Profile page "My Teams" list uses this)
 export const getFavorites = async (req: Request, res: Response) => {
   try {
     const userId = req.auth!.userId;
 
-    // Fetch only the teamId field — we just need the IDs to compare against displayed teams
     const favorites = await prisma.userFavorite.findMany({
       where: { userId },
-      select: { teamId: true },
+      include: {
+        team: {
+          select: {
+            id: true,
+            name: true,
+            logoUrl: true,
+            // A team's league comes from one of its home matches (same approach as the FanBase search)
+            homeMatches: {
+              take: 1,
+              select: { league: { select: { name: true, country: true } } },
+            },
+          },
+        },
+      },
+      orderBy: { team: { name: 'asc' } },
     });
 
-    res.json({ favoriteTeamIds: favorites.map(f => f.teamId) });
+    res.json({
+      favoriteTeamIds: favorites.map((f) => f.teamId),
+      teams: favorites.map((f) => ({
+        id: f.team.id,
+        name: f.team.name,
+        logoUrl: f.team.logoUrl,
+        leagueName: f.team.homeMatches[0]?.league.name ?? null,
+        country: f.team.homeMatches[0]?.league.country ?? null,
+      })),
+    });
   } catch (error) {
     console.error('Error fetching favorites:', error);
     res.status(500).json({ error: 'Failed to fetch favorites' });

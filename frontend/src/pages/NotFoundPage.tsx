@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // 404 Not Found page — shown for any URL that doesn't match a known route.
 // Navbar is rendered automatically in App.tsx above the Routes block.
 export const NotFoundPage: React.FC = () => {
+  useDocumentTitle('Page Not Found');
   return (
     <motion.div
       initial={{ opacity: 0 }}

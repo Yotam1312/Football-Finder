@@ -66,3 +66,36 @@ export const sendContactEmail = async (
     ].join('\n'),
   });
 };
+
+// sendPasswordResetEmail — sends the "reset your password" link.
+// In local development (Ethereal), the email is not delivered anywhere real:
+// a preview link is printed to the backend console instead — open it to see the email.
+export const sendPasswordResetEmail = async (
+  toEmail: string,
+  name: string,
+  resetUrl: string
+): Promise<void> => {
+  const transporter = await getTransporter();
+
+  const info = await transporter.sendMail({
+    from: `"Football Finder" <${process.env.SMTP_USER || 'noreply@footballfinder.com'}>`,
+    to: toEmail,
+    subject: 'Reset your Football Finder password',
+    text: [
+      `Hi ${name},`,
+      ``,
+      `Someone (hopefully you) asked to reset your Football Finder password.`,
+      `Open this link to choose a new one — it works once and expires in 1 hour:`,
+      ``,
+      resetUrl,
+      ``,
+      `If you didn't ask for this, you can ignore this email. Your password won't change.`,
+    ].join('\n'),
+  });
+
+  // Only Ethereal returns a preview URL — real SMTP providers return false here
+  const previewUrl = nodemailer.getTestMessageUrl(info);
+  if (previewUrl) {
+    console.log('📧 Password reset email preview:', previewUrl);
+  }
+};

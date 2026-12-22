@@ -8,6 +8,7 @@ import { StadiumHubHero } from '../components/stadiums/StadiumHubHero';
 import { StadiumFilterSidebar } from '../components/stadiums/StadiumFilterSidebar';
 import { StadiumCard } from '../components/stadiums/StadiumCard';
 import { FeaturedStadiums } from '../components/stadiums/FeaturedStadiums';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Stadium Guide hub — Featured Stadiums on top, then a sidebar + grid layout.
 // Users pick a country and league in the left sidebar; the right side shows
@@ -15,6 +16,7 @@ import { FeaturedStadiums } from '../components/stadiums/FeaturedStadiums';
 // This is different from FanBase: browse state is local (not URL-based),
 // and the destination is a stadium page — not a team fan community.
 export const StadiumGuidePage: React.FC = () => {
+  useDocumentTitle('Stadium Guide');
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
   const [selectedLeagueId, setSelectedLeagueId] = useState<number | null>(null);
   const [sidebarOpenOnMobile, setSidebarOpenOnMobile] = useState(false);

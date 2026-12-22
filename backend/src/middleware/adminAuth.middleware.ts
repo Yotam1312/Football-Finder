@@ -1,4 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
+import prisma from '../config/database';
+import { isAdminEmail } from '../utils/isAdminEmail';
 
 // requireAdminKey — checks that a valid ADMIN_API_KEY header is present.
 // Compares the x-admin-api-key request header against the ADMIN_API_KEY env var.
@@ -19,4 +21,24 @@ export const requireAdminKey = (req: Request, res: Response, next: NextFunction)
   }
 
   next();
+};
+
+// requireAdminUser — for the admin pages in the browser (moderation).
+// Must run AFTER requireAuth, which sets req.auth.
+// Looks up the signed-in user and checks their email against ADMIN_EMAILS.
+// Returns 403 for anyone who is signed in but not an admin.
+export const requireAdminUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const user = await prisma.user.findUnique({ where: { id: req.auth!.userId } });
+
+    if (!user || !isAdminEmail(user.email)) {
+      res.status(403).json({ error: 'Admin access required' });
+      return;
+    }
+
+    next();
+  } catch (error) {
+    console.error('Error checking admin access:', error);
+    res.status(500).json({ error: 'Failed to check admin access' });
+  }
 };

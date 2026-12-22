@@ -10,6 +10,7 @@ import { TransportTab } from '../components/stadiums/TransportTab';
 import { MatchdayGuideTab } from '../components/stadiums/MatchdayGuideTab';
 import { FoodAndDrinkTab } from '../components/stadiums/FoodAndDrinkTab';
 import { StadiumRulesTab } from '../components/stadiums/StadiumRulesTab';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Valid ?tab= values — anything else falls back to the Transport tab
 const TAB_IDS: StadiumTabId[] = ['transport', 'matchday', 'food', 'rules'];
@@ -41,6 +42,7 @@ export const StadiumDetailPage: React.FC = () => {
     },
     enabled: !isNaN(id),
   });
+  useDocumentTitle(data?.stadium.name ?? 'Stadium Guide');
 
   // ── Loading state — green hero band + card + content placeholders ──
   if (isLoading) {

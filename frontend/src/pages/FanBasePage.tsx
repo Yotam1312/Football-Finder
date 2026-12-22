@@ -8,6 +8,7 @@ import { LeagueList } from '../components/fanbase/LeagueList';
 import { TeamGrid } from '../components/fanbase/TeamGrid';
 import { TeamSearchInput } from '../components/fanbase/TeamSearchInput';
 import { FanBaseBreadcrumb } from '../components/fanbase/FanBaseBreadcrumb';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Simple fade-in animation for each step section
 const stepAnimation = {
@@ -31,6 +32,7 @@ export const FanBasePage: React.FC = () => {
 
   // Find the league name for the breadcrumb by matching leagueParam (id) against fetched leagues
   const activeLeague = leaguesData?.leagues.find(l => String(l.id) === leagueParam);
+  useDocumentTitle(activeLeague ? `${activeLeague.name} FanBase` : countryName ? `${countryName} FanBase` : 'FanBase');
 
   // Refs for auto-scroll to next step on mobile
   const leagueRef = useRef<HTMLDivElement>(null);

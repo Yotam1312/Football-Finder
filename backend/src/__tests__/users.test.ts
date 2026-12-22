@@ -132,14 +132,20 @@ describe('GET /api/users/favorites', () => {
     expect(res.status).toBe(401);
   });
 
-  it('returns { favoriteTeamIds: [...] } for a Level 3 user', async () => {
+  it('returns favoriteTeamIds and team details for a Level 3 user', async () => {
     const cookie = makeAuthCookie(42, 3);
 
-    // Simulate user has favorited teams 10, 20, 30
+    // Helper: a favorite row as Prisma returns it (with the included team)
+    const fav = (id: number, name: string, homeMatches: unknown[]) => ({
+      teamId: id,
+      team: { id, name, logoUrl: `https://logo/${id}.png`, homeMatches },
+    });
+
+    // Team 30 has no matches yet, so its league is unknown
     (mockPrisma.userFavorite.findMany as jest.Mock).mockResolvedValue([
-      { teamId: 10 },
-      { teamId: 20 },
-      { teamId: 30 },
+      fav(10, 'Arsenal', [{ league: { name: 'Premier League', country: 'England' } }]),
+      fav(20, 'Chelsea', [{ league: { name: 'Premier League', country: 'England' } }]),
+      fav(30, 'New Team', []),
     ]);
 
     const res = await request(app)
@@ -147,8 +153,15 @@ describe('GET /api/users/favorites', () => {
       .set('Cookie', cookie);
 
     expect(res.status).toBe(200);
-    expect(res.body).toHaveProperty('favoriteTeamIds');
     expect(res.body.favoriteTeamIds).toEqual([10, 20, 30]);
+    expect(res.body.teams[0]).toEqual({
+      id: 10,
+      name: 'Arsenal',
+      logoUrl: 'https://logo/10.png',
+      leagueName: 'Premier League',
+      country: 'England',
+    });
+    expect(res.body.teams[2].leagueName).toBeNull();
   });
 });
 

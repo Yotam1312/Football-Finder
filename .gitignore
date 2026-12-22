@@ -12,3 +12,7 @@ backend/uploads/
 CLAUDE.md
 BRIEF.md
 PRODUCTION_PLAN.md
+
+# Claude Code — personal settings and hook cache (shared settings + hooks are committed)
+.claude/settings.local.json
+.claude/hooks/.last-check

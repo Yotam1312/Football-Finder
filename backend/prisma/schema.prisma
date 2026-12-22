@@ -134,6 +134,8 @@ model User {
   upvotes        Upvote[]
   favoriteClub   Team?          @relation("FavoriteClub", fields: [favoriteClubId], references: [id])
   favorites      UserFavorite[]
+  reports        PostReport[]
+  passwordResetTokens PasswordResetToken[]
 }
 
 model Post {
@@ -160,6 +162,7 @@ model Post {
   team        Team     @relation(fields: [teamId], references: [id])
   user        User?    @relation(fields: [userId], references: [id])
   upvotes     Upvote[]
+  reports     PostReport[]
 
   // Transport tip fields (Phase 15) — only populated when postType = GETTING_THERE
   transportType String?   // "Metro" | "Bus" | "Train" | "Taxi" | "Walking" | "Other"
@@ -188,6 +191,37 @@ model UserFavorite {
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([userId, teamId])
+}
+
+// One row per "Report" click. A user can report a given post only once.
+// When a post reaches REPORTS_TO_HIDE reports, Post.reported is set to true and the post
+// disappears from public feeds until an admin reviews it (keep → reports cleared, remove → deleted).
+model PostReport {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  reason    String   // "Spam" | "Offensive" | "Misleading" | "Other"
+  details   String?  // Optional free text from the reporter
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+  @@index([postId])
+}
+
+// Single-use "forgot password" tokens. Only a SHA-256 hash of the token is stored,
+// so a leaked database can't be used to reset anyone's password.
+model PasswordResetToken {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 enum PostType {

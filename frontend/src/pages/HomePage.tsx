@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TripLegsInput } from '../components/TripLegsInput';
 import type { TripLeg } from '../types';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Returns a YYYY-MM-DD date string for today + offsetDays in the browser's local time.
 // We use local time because the user thinks in terms of their local calendar.
@@ -63,6 +64,7 @@ const TESTIMONIALS = [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+  useDocumentTitle(null); // home page: just "Football Finder"
 
   // Search mode — 'single' is the classic one-city search (the default),
   // 'multi' is the Multi-Game trip search across several cities (Phase 25)

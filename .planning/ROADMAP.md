@@ -6,7 +6,8 @@
 - [x] **v2.0 — Global & Real-Time** — OAuth, Photo Upload, Date Filters, UI Polish, Mobile Feel (5 phases, 12 plans) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.0-ROADMAP.md)
 - [x] **v2.1 — Transport & Polish** — Admin auth, match detail polish, transport guide redesign, stadium transport component, community transport tips (5 phases, 7 plans, 10/10 requirements) — *Shipped 2026-03-24* — [Archive](.planning/milestones/v2.1-ROADMAP.md)
 - [x] **v2.2 — Stadium Guide** — Stadium directory hub, individual stadium pages with Leaflet map + full transport guide, canonical page structure (5 phases, 9 plans, 21/21 requirements) — *Shipped 2026-03-27* — [Archive](.planning/milestones/v2.2-ROADMAP.md)
-- [x] **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases, 14 plans, 35/35 requirements) — *Completed 2026-12-22*
+- [x] **v2.3 — Multi-Game Search & UX Overhaul** — Tech debt sweep, multi-city trip planning search, stadium detail tabbed redesign, hub refresh, FanBase team page overhaul (5 phases, 14 plans, 35/35 requirements) — *Completed 2026-12-22* — [Archive](.planning/milestones/v2.3-ROADMAP.md)
+- [ ] **v2.4 — Community Safety & Account Polish** — Post reporting + moderation, forgot password, My Teams, error screen, page titles (1 phase, 2 plans, 10 requirements) — *Phase 29 complete, PR to main pending*
 
 ---
 
@@ -48,104 +49,46 @@ See: [.planning/milestones/v2.2-ROADMAP.md](.planning/milestones/v2.2-ROADMAP.md
 
 ---
 
-### ✅ v2.3 — Multi-Game Search & UX Overhaul (Phases 24-28) — COMPLETE 2026-12-22
+<details>
+<summary>v2.3 — Multi-Game Search & UX Overhaul (Phases 24-28) — COMPLETE 2026-12-22</summary>
 
-**Milestone Goal:** Introduce multi-city trip planning search, redesign Stadium Detail and FanBase team pages with richer content tabs and filter pills, refresh the Stadium Guide hub card design, and eliminate all known tech debt from v2.2.
+Phases 24-28 swept v2.2 tech debt, added multi-city trip search (grouped results per city), redesigned the stadium detail page into 4 tabs (Transport, Matchday Guide, Food & Drink, Stadium Rules), refreshed the Stadium Guide hub (crests, capacity, Featured Stadiums), and redesigned the FanBase team page (filter pills, category empty states). 35/35 requirements shipped.
+
+See: [.planning/milestones/v2.3-ROADMAP.md](.planning/milestones/v2.3-ROADMAP.md)
+
+</details>
+
+---
+
+### 🚧 v2.4 — Community Safety & Account Polish (Phase 29) — IN PROGRESS
+
+**Milestone Goal:** Make the community safe to open up (fans can report bad posts, admins can review them) and close the account and UX gaps found in the 2026-12-22 project review: forgot password, saved teams on the profile, a crash screen, and per-page browser titles.
+
+> Phase 29 was built on 2026-12-22 before the step-by-step workflow existed (see CLAUDE.md → Workflow). Its CONTEXT and PLAN files were written afterwards to record what was built; verification, review and commit still run through the normal steps.
 
 ## Phases
 
-- [x] **Phase 24: Code Cleanup & Tech Debt** - Remove dead files, orphaned queries, and fix validation gaps left from v2.2 (completed 2026-03-29)
-- [x] **Phase 25: Multi-Game Search** - Add multi-city trip planning mode to the homepage search form and results page (completed 2026-12-19)
-- [x] **Phase 26: Stadium Detail Redesign** - DB migration for new content fields + tabbed UI (Transport, Matchday Guide, Food & Drink, Stadium Rules) (completed 2026-12-19)
-- [x] **Phase 27: Stadium Guide Hub Redesign** - Refreshed hub cards with team crests, capacity, and a Featured Stadiums section (completed 2026-12-22)
-- [x] **Phase 28: FanBase Team Page Redesign** - New header, horizontal filter pills, category-specific empty states, and Stadium Guide link (completed 2026-12-22)
+- [x] **Phase 29: Community Safety & Account Polish** - Post reporting + admin moderation, forgot/reset password, My Teams on profile, error boundary, page titles
 
 ## Phase Details
 
-### Phase 24: Code Cleanup & Tech Debt
-**Goal**: All known tech debt from v2.2 is eliminated — dead files deleted, orphaned backend queries removed, missing validation added, and a full codebase review run
-**Depends on**: Nothing (first phase of milestone)
-**Requirements**: CLEAN-01, CLEAN-02, CLEAN-03, CLEAN-04, CLEAN-05, CLEAN-06, CLEAN-07, CLEAN-08
+### Phase 29: Community Safety & Account Polish
+**Goal**: Fans can report posts and admins can moderate them; email+password users can reset a forgotten password; the profile lists saved teams; a crash shows a friendly screen; every page has its own browser title
+**Depends on**: Phase 28
+**Requirements**: MOD-01, MOD-02, MOD-03, MOD-04, AUTH-01, AUTH-02, AUTH-03, PROF-01, UX-01, UX-02
 **Success Criteria** (what must be TRUE):
-  1. `NearbyStadiumsSection.tsx` and `token.helpers.ts` no longer exist anywhere in the codebase
-  2. The `getStadiumById` controller does not run a `nearbyStadiums` Haversine calculation or `pubRecPosts` query; the response type has no corresponding fields
-  3. Submitting a Getting There post with an invalid transport type (e.g., "Helicopter") returns a 400 error from the backend API
-  4. The FanBase team page shows a clickable "Stadium Guide →" link when the team has a `stadiumId`
-  5. The "Phase 4 feature" stale comment in `frontend/src/types/index.ts` is gone and no new orphaned files exist after the full review
+  1. A signed-in user who is not the author sees "Report" on every post, picks a reason, and the report is saved once per user; guests are asked to log in
+  2. A post reported by 3 different users disappears from all public feeds without any admin action
+  3. A user whose email is in `ADMIN_EMAILS` sees a Moderation link on the profile; `/admin` lists reported posts (most reported first, with reasons) and can Keep (clears reports, post visible again) or Remove (deletes it); everyone else gets 403 from the API
+  4. "Forgot password?" on the login page emails a link that works once, expires after 1 hour, sets the new password and signs the user in; the form never reveals whether an email is registered
+  5. The profile page has a "My Teams" card listing favorited teams with crest and league, each linking to its FanBase page
+  6. A render crash in any page shows "Something went wrong" with Reload / Go Home instead of a blank page; navigating away clears it
+  7. Every page sets a specific browser tab title (e.g. "Arsenal vs Chelsea | Football Finder")
 **Plans**: 2 plans
 
 Plans:
-- [ ] 24-01-PLAN.md — Delete orphaned files, remove dead backend queries, fix stale comment
-- [ ] 24-02-PLAN.md — Add backend `transportType` validation, add Stadium Guide link to FanBase team page, run full codebase review
-
-### Phase 25: Multi-Game Search
-**Goal**: Users can plan a multi-city football trip by entering multiple city and date-range pairs in a single search, with results grouped per city
-**Depends on**: Phase 24
-**Requirements**: SEARCH-01, SEARCH-02, SEARCH-03, SEARCH-04, SEARCH-05, SEARCH-06
-**Success Criteria** (what must be TRUE):
-  1. The homepage search form has a visible "Single Game / Multiple Games" toggle; Single Game is the default and behaves exactly as before
-  2. Switching to Multiple Games mode shows at least two city + date-range input pairs on the form
-  3. User can add more city/date legs with an "Add Game" button and remove individual legs (but cannot reduce below one remaining leg)
-  4. Submitting a multi-leg search returns results grouped into clearly labelled city sections (e.g., "London — 3 matches"), each with its own match list
-  5. A city with no matches shows a "No matches found" message scoped to that section, not a full-page empty state
-**Plans**: TBD
-
-Plans:
-- [x] 25-01: Backend — multi-city search endpoint (accepts array of city + date pairs, returns grouped results)
-- [x] 25-02: Frontend — toggle UI, multi-leg form inputs, add/remove leg controls
-- [x] 25-03: Frontend — grouped results page with per-city sections and per-section empty states
-
-### Phase 26: Stadium Detail Redesign
-**Goal**: Stadium detail pages have a redesigned hero header and a 4-tab navigation layout (Transport, Matchday Guide, Food & Drink, Stadium Rules) backed by new DB fields, with all tab content responsive and gracefully hidden when data is absent
-**Depends on**: Phase 24
-**Requirements**: STAD-DETAIL-01, STAD-DETAIL-02, STAD-DETAIL-03, STAD-DETAIL-04, STAD-DETAIL-05, STAD-DETAIL-06, STAD-DETAIL-07, STAD-DETAIL-08, STAD-DETAIL-09
-**Success Criteria** (what must be TRUE):
-  1. The stadium page has a green hero header with a floating team identity card (logo, stadium name, city, home team name) that visually overlaps the header edge
-  2. A 4-tab bar (Transport, Matchday Guide, Food & Drink, Stadium Rules) with line-art icons is visible and switching tabs changes the displayed content
-  3. Transport tab shows a 3-column card grid (Public Transit, Driving & Parking, Address with Google Maps button) that collapses to 1 column on mobile
-  4. Matchday Guide tab shows a vertical arrival timeline and two pro-tip cards; Food & Drink tab shows inside-stadium and local recommendations with a Find Nearby Pubs link; Stadium Rules tab shows bag policy checklist and prohibited items list
-  5. Each tab with no data shows an empty state message rather than broken UI or blank space
-  6. Prisma migration has run; `GET /api/stadiums/:id` returns `matchdayGuide`, `foodAndDrink`, and `stadiumRules` fields
-**Plans**: TBD
-
-Plans:
-- [x] 26-01: DB — add `matchdayGuide`, `foodAndDrink`, `stadiumRules` JSON fields to Stadium model; run Prisma migration; update API response
-- [x] 26-02: Frontend — green hero header with floating team identity card
-- [x] 26-03: Frontend — 4-tab navigation bar and Transport tab content
-- [x] 26-04: Frontend — Matchday Guide, Food & Drink, and Stadium Rules tab content; empty states; mobile responsiveness
-
-### Phase 27: Stadium Guide Hub Redesign
-**Goal**: The Stadium Guide hub (`/stadiums`) has a refreshed visual identity — a branded header, stadium cards showing team crests and capacity, and a Featured Stadiums section at the top
-**Depends on**: Phase 24
-**Requirements**: STAD-HUB-01, STAD-HUB-02, STAD-HUB-03, STAD-HUB-04
-**Success Criteria** (what must be TRUE):
-  1. The `/stadiums` hub page has a branded green header consistent with the site's visual identity
-  2. Each stadium card shows the team crest, stadium name, city, and capacity (capacity is hidden gracefully when null)
-  3. A "Featured Stadiums" section appears at the top of the hub, showcasing the most iconic or largest stadiums before the full directory
-  4. Prisma migration has run; the Stadium model has a nullable `capacity` field and `GET /api/stadiums`, `/api/stadiums/search` and `/api/stadiums/:id` return it
-**Plans**: 2 plans (Featured list served by a new `GET /api/stadiums/featured` — top 6 by capacity)
-
-Plans:
-- [x] 27-01: DB — add `capacity Int?` to Stadium model; run Prisma migration; return `capacity` from stadium endpoints; add to frontend types; seed capacity values (user-managed, like coordinates)
-- [x] 27-02: Frontend — hub branded header, updated stadium cards (crest + capacity), Featured Stadiums section
-
-### Phase 28: FanBase Team Page Redesign
-**Goal**: The FanBase team page has a redesigned header, horizontal filter pills for post types, category-specific empty states with contextual CTAs, and co-exists with the existing Getting There tab
-**Depends on**: Phase 24
-**Requirements**: FAN-01, FAN-02, FAN-03, FAN-04, FAN-05, FAN-06, FAN-07, FAN-08
-**Success Criteria** (what must be TRUE):
-  1. The team page header shows the team crest, "[Team Name] FanBase" title, a tagline, and a prominent green "+ Add Your Tip" button
-  2. Horizontal scrollable filter pills (All, Where to Sit, Local Crowd, Pubs & Food, I'm Going) are visible below the header; selecting a pill filters the post list to that type
-  3. Each post category shows a contextual empty state message when no posts exist in that category
-  4. The "Where to Sit" empty state includes a dashed-border photo placeholder with a camera icon and "Share Your Seat" button; the "Pubs & Food" empty state includes a "Recommend a Place" CTA with a location pin icon
-  5. Clicking "+ Add Your Tip" or a category CTA while unauthenticated prompts the user to sign in rather than opening the submission modal
-  6. The Getting There tab/section remains accessible alongside the new filter pill system
-**Plans**: 3 plans (frontend only — no API changes; Getting There kept as a sixth pill)
-
-Plans:
-- [x] 28-01: Frontend — redesigned header with crest, title, tagline, and "+ Add Your Tip" button
-- [x] 28-02: Frontend — horizontal filter pills with post type filtering logic
-- [x] 28-03: Frontend — category-specific empty states (including "Where to Sit" photo placeholder and "Pubs & Food" CTA); auth guard on CTA buttons
+- [x] 29-01: Backend — PostReport + PasswordResetToken tables, report endpoint, admin moderation endpoints, forgot/reset endpoints, favorites with team details, tests
+- [x] 29-02: Frontend — Report button + modal, /admin page, forgot/reset pages, My Teams card, ErrorBoundary, useDocumentTitle on every page
 
 ## Progress
 
@@ -160,3 +103,4 @@ Plans:
 | 26. Stadium Detail Redesign | v2.3 | 4/4 | Complete | 2026-12-19 |
 | 27. Stadium Guide Hub Redesign | v2.3 | 2/2 | Complete | 2026-12-22 |
 | 28. FanBase Team Page Redesign | v2.3 | 3/3 | Complete | 2026-12-22 |
+| 29. Community Safety & Account Polish | v2.4 | 2/2 | Complete | 2026-12-22 |

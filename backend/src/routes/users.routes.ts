@@ -9,8 +9,9 @@ const router = express.Router();
 // Second call: removes the team from favorites and returns { favorited: false }
 router.post('/favorites/:teamId', requireLevel3, usersController.toggleFavorite);
 
-// GET /favorites — return all team IDs the user has favorited (requires full account, Level 3)
-// Used on page load to initialize the heart icon state for each team
+// GET /favorites — the user's favorite teams (requires full account, Level 3)
+// Returns { favoriteTeamIds, teams }: the IDs set the heart icons on load,
+// the team details (name, logo, league, country) fill "My Teams" on the profile
 router.get('/favorites', requireLevel3, usersController.getFavorites);
 
 // PATCH /me — update profile fields (name, age, country, favoriteClubId, avatarUrl)

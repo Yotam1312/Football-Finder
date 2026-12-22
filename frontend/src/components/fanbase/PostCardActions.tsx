@@ -4,6 +4,7 @@ import type { Post } from '../../types';
 import { useAuth } from '../../hooks/useAuth';
 import { useUpvote } from '../../hooks/useUpvote';
 import { formatRelativeTime } from '../../utils/formatDate';
+import { ReportPostModal } from './ReportPostModal';
 
 interface PostCardActionsProps {
   post: Post;
@@ -20,6 +21,7 @@ interface PostCardActionsProps {
 //   - Author name and relative timestamp
 //   - Upvote button (visible to all, functional only for Level 3 users)
 //   - Edit and Delete buttons (only for the post's author — checked by user.id === post.userId)
+//   - Report button (everyone except the author; guests are asked to log in)
 export const PostCardActions: React.FC<PostCardActionsProps> = ({
   post,
   teamId,
@@ -33,6 +35,11 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
 
   // Tracks whether we should show the "log in to upvote" tooltip
   const [showLoginTip, setShowLoginTip] = useState(false);
+
+  // Report flow: modal open/closed, and whether this user has reported the post in this session
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [hasReported, setHasReported] = useState(false);
+  const [showReportLoginTip, setShowReportLoginTip] = useState(false);
 
   // The query key for the current posts list — needed to invalidate after delete
   const postsQueryKey = ['fanbase', 'posts', teamId, postType ?? 'all', page];
@@ -49,6 +56,25 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
     }
     // Level 3 users can upvote — mutation handles optimistic update
     upvoteMutation.mutate(post.id);
+  };
+
+  const handleReportClick = () => {
+    if (!user) {
+      setShowReportLoginTip(true);
+      setTimeout(() => setShowReportLoginTip(false), 2500);
+      return;
+    }
+    setShowReportModal(true);
+  };
+
+  // After a successful report: close the modal, show "Reported", and if the post
+  // just got hidden, refresh the feed so it disappears.
+  const handleReported = (hidden: boolean) => {
+    setShowReportModal(false);
+    setHasReported(true);
+    if (hidden) {
+      queryClient.invalidateQueries({ queryKey: postsQueryKey });
+    }
   };
 
   const handleDelete = async () => {
@@ -96,6 +122,36 @@ export const PostCardActions: React.FC<PostCardActionsProps> = ({
           )}
         </div>
       </div>
+
+      {/* Report button — everyone except the post's author */}
+      {!isOwner && (
+        <div className="relative flex justify-end mt-2">
+          {hasReported ? (
+            <span className="text-xs text-gray-400">✓ Reported — thanks</span>
+          ) : (
+            <button
+              onClick={handleReportClick}
+              className="text-xs text-gray-400 hover:text-red-600 transition-colors"
+              title={user ? 'Report this post to the moderators' : 'Log in to report'}
+            >
+              ⚑ Report
+            </button>
+          )}
+          {showReportLoginTip && (
+            <div className="absolute bottom-full right-0 mb-1 bg-gray-800 text-white text-xs rounded px-2 py-1 whitespace-nowrap z-10">
+              Log in to report
+            </div>
+          )}
+        </div>
+      )}
+
+      {showReportModal && (
+        <ReportPostModal
+          postId={post.id}
+          onClose={() => setShowReportModal(false)}
+          onReported={handleReported}
+        />
+      )}
 
       {/* Edit and delete buttons — only shown to the post's author */}
       {isOwner && (
